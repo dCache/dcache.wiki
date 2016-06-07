@@ -47,7 +47,7 @@ NFS.
 dCache allows an arbitrary number of instances of a door, but these
 will all appear as separate endpoints to the enduser. There are
 several possibilities to balance load over these endpoints and to
-allow roling upgrades:
+allow rolling upgrades:
 
 - Use the `srm` service. The SRM protocol acts as a redirector for
   transfers and the implementation in dCache provides means of balancing
@@ -71,7 +71,7 @@ allow roling upgrades:
   over all avaiable endpoints. Such a proxy may be implemented in a
   load balancing switch or in software such as HA Proxy.
   
-### `srm`
+#### `srm`
 
 The SRM implementation in dCache is technically a door, even though it
 merely redirects a client to one of the other endpoints for the actual
@@ -91,7 +91,7 @@ endpoint to the enduser.
 Several services are critical for file transfers, meaning if any of
 these services is unavailable, file transfers may be affected. The way
 to avoid those to become a single point of failure, and to allow
-roling upgrades is more or less the same for all services.
+rolling upgrades is more or less the same for all services.
 
 The central concept is that of separating the logical service from the
 physical service instance. While a physical service instance is always
@@ -133,21 +133,21 @@ The following is a list of critical replicable services in dCache
 2.16.
 
 
-### `spacemanager`
+#### `spacemanager`
 
 Space manager is fully replicable. Several instances must share the
 same database as requests from doors will be load balanced over all
 physical instances. The configuration should be synchronized such that
 all instances are configured the same way.
 
-### `pinmanager`
+#### `pinmanager`
 
 Pin manager is fully replicable. Several instances must share the same
 database as requests from doors will be load balanced over all
 physical instances.  The configuration should be synchronized such
 that all instances are configured the same way.
 
-### `srmmanager`
+#### `srmmanager`
 
 SRM manager is fully replicable. Several instance must have separate
 databases. The configuration should be synchronized such that with
@@ -174,14 +174,14 @@ such a setup one would have VO specific `srm` frontends, each
 configured to talk to a specific logical backend (which in turn may be
 implemented by several physical instances).
 
-### `pnfsmanager`
+#### `pnfsmanager`
 
 PNFS manager is fully replicable. Several instances must share the
 same database as requests from doors will be load balanced over all
 physical instances.  The configuration should be synchronized such
 that all instances are configured the same way.
 
-### `gplazma`
+#### `gplazma`
 
 gPlazma is fully replicable. The configuration should be synchronized
 such that all instances are configured the same way.
@@ -199,37 +199,36 @@ services if the primary interest is rolling upgrades.
 The following is a list of non-critical replicable services in dCache
 2.16.
 
-### `admin`
+#### `admin`
 
 This is a door and one can have multiple instances of `admin` like any
 other door.
 
 
-### `httpd`
+#### `httpd`
 
 This is a door and one can have multiple instances of `httpd` like any
 other door.
 
-### `info`
+#### `info`
 
 This service is replicable and one can have multiple instances of
 `info` all sharing the same logical service name. Each instance will
 collect the same information. Requests from `httpd` will be load
 balanced over available instances of `info`.
 
-### `topo`
+#### `topo`
 
 This service is replicable and one can have multiple instances of
 `topo` all sharing the same logical service name. Each instance will
 collect the same information. Requests will be load balanced over
 available instances of `topo`.
 
-### `statistics`
+#### `statistics`
 
 This service collects nightly statistics about available pools. One
 can have multiple instances of `statistics` and each instance will
 collect the same information.
-
 
 
 
