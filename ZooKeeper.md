@@ -25,7 +25,11 @@ Data stored in ZooKeeper is stored persistently on disk on each ZooKeeper server
 
 ### dCache access to ZooKeeper
 
-Every domain in dCache connects to a ZooKeeper server. The list of ZooKeeper servers must be configured on every dCache server. When upgrading, the defaults are such that dCache assumes the ZooKeeper server runs on the same host as dCacheDomain. If this is not the case or if a clustered ZooKeeper setup is used, the connection information have to be set on every dCache server.
+Every domain in dCache connects to a ZooKeeper server. The list of ZooKeeper servers must be configured on every dCache server. 
+
+*2.16*
+
+When upgrading from a version earlier than 2.16, the defaults are such that dCache assumes the ZooKeeper server runs on the same host as dCacheDomain. If this is not the case or if a clustered ZooKeeper setup is used, the connection information have to be set on every dCache server.
 
 ### Authorization and firewalls
 
