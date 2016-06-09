@@ -42,9 +42,15 @@ To start a single server ZooKeeper as an embedded dCache service, place the `zoo
     [zookeeperDomain]
     [zookeeperDomain/zookeeper]
 
-In such a setup we recommend deploying this domain on the same server as dCacheDomain and to place the zookeeperDomain earlier than the dCacheDomain in the layout file. It is valid to place the `zookeeper` service in a domain with other services, but for stability when restarting services we recommend decoupling ZooKeeper as much as possible.
-
 FHS packages of dCache default to `/var/lib/dcache/zookeeper` for the ZooKeeper persistent state.
+
+*2.16*
+
+We recommend deploying this domain on the same server as dCacheDomain and to place the zookeeperDomain earlier than the dCacheDomain in the layout file. It is valid to place the `zookeeper` service in a domain with other services, but for stability when restarting services we recommend decoupling ZooKeeper as much as possible.
+
+*2.17 and beyond*
+
+We recommend deploying this domain on the same server as your core domain and to place the zookeeperDomain earlier than the core domain in the layout file. It is valid to place the `zookeeper` service in a domain with other services, but for stability when restarting services we recommend decoupling ZooKeeper as much as possible.
 
 ### Standalone ZooKeeper
 
@@ -52,7 +58,15 @@ We recommend reading the [ZooKeeper admin guide](http://zookeeper.apache.org/doc
 
 ### Configuring dCache to connect to ZooKeeper
 
-The `dcache.zookeeper.connection` property needs to be defined on every dCache server to identify the ZooKeeper server or servers. The property defaults to `${dcache.broker.host}:${dcache.zookeeper.net.port}`. Thus upon upgrade you may deploy ZooKeeper on the server currently hosting dCacheDomain. If ZooKeeper is deployed on a different server or a ZooKeeper cluster is used, the connection string needs to be altered on all dCache servers.
+The `dcache.zookeeper.connection` property needs to be defined on every dCache server to identify the ZooKeeper server or servers. In a clustered ZooKeeper deployment this property is set to a comma separated list of ZooKeeper servers endpoints. See the ZooKeeper admin guide for details on further configuration options that can be specified in the connection string.
+
+*2.16*
+
+The property defaults to `${dcache.broker.host}:${dcache.zookeeper.net.port}`. Thus upon upgrade you may deploy ZooKeeper on the server currently hosting dCacheDomain. If ZooKeeper is deployed on a different server or a ZooKeeper cluster is used, the connection string needs to be altered on all dCache servers.
+
+*2.17 and beyond*
+
+The property default to `localhost:2181`. Except when deploying a single server installation, the property has to be defined on all dCache nodes to identify the ZooKeeper servers.
 
 ## Inspecting ZooKeeper through dCache
 
