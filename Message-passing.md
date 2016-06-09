@@ -84,9 +84,15 @@ This difference in routing logic with respect to queue routes stems from the fac
 
 ### Default topology
 
+*2.16*
+
 The default topology is a simple star topology in which dCacheDomain is a core domain and all other domains are satellite domains. Satellite domains locate this core domain through [[ZooKeeper]].
 
 This behavior is defined by the `dcache.broker.scheme` property, which defaults to `cells`.
+
+*2.17 and beyond*
+
+All domains default to being satellite domains. Unless some domain is explicitly marked as a core domain, domains will be disconnected from each other.
 
 ### Explicit configuration of the core domain
 
