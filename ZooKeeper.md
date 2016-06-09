@@ -39,8 +39,8 @@ Future versions of dCache may support authenticating with a ZooKeeper server and
 
 To start a single server ZooKeeper as an embedded dCache service, place the `zookeeper` service inside a dCache domain:
 
-       [zookeeperDomain]
-       [zookeeperDomain/zookeeper]
+     [zookeeperDomain]
+     [zookeeperDomain/zookeeper]
 
 In such a setup we recommend deploying this domain on the same server as dCacheDomain and to place the zookeeperDomain earlier than the dCacheDomain in the layout file. It is valid to place the `zookeeper` service in a domain with other services, but for stability when restarting services we recommend decoupling ZooKeeper as much as possible.
 
