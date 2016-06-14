@@ -5,3 +5,4 @@ Welcome to the dcache wiki!
 * [[ZooKeeper in dCache|zookeeper]]
 * [[Message passing]]
 * [[Replicable services]]
+* [[OpenID Connect with dCache]]
