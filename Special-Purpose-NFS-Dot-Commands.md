@@ -36,7 +36,7 @@ Get checksum types and checksums for a given file.
 
 ##### RETURNS:
 
-A comma-delimited list of `type:value` pairs for all checksums stored in the database.  The valid stored checksum types are ADLER32, MD4 and MD5.
+A comma-delimited list of `type:value` pairs for all checksums stored in the database.  The valid stored checksum types are `ADLER32`, `MD4` and `MD5`.
 
 ##### EXAMPLE:
 
