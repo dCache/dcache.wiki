@@ -1,6 +1,6 @@
 #### GET LOCALITY
 
-Returns on which media types the file is currently stored.
+Returns the media types on which the file is currently stored.
 
 ##### USAGE:
 
