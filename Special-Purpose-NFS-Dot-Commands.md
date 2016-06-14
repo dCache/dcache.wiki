@@ -28,7 +28,7 @@ There are no guarantees concerning future availability of the file; in particula
 
 #### GET CHECKSUM(S)
 
-Returns a comma-delimited list of type:value pairs for all checksums stored in the database.
+Get checksum types and checksums for a given file. 
 
 ##### USAGE:
 
@@ -36,7 +36,7 @@ Returns a comma-delimited list of type:value pairs for all checksums stored in t
 
 ##### RETURNS:
 
-The valid stored checksum types are ADLER32, MD4 and MD5.
+A comma-delimited list of `type:value` pairs for all checksums stored in the database.  The valid stored checksum types are ADLER32, MD4 and MD5.
 
 ##### EXAMPLE:
 
