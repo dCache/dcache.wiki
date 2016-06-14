@@ -51,7 +51,7 @@ Allows users to pin or stage files.
 
 ##### USAGE:
 
-    touch ".(fset)(<filename>)(<operation>)(<duration>)(<units>)"
+    touch ".(fset)(<filename>)(<operation>)(<duration>)(<unit>)"
 
 ##### OPTIONS:
 
