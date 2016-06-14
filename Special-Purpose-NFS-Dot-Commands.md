@@ -8,7 +8,7 @@ Returns on which media types the file is currently stored.
 
 ##### RETURNS:
 
-* ``ONLINE``:                  stored on disks
+* ``ONLINE``:                  stored on disk
 * ``NEARLINE``:                requires staging or data replication before open succeeds
 * ``ONLINE_AND_NEARLINE``:     stored both on disk and tape
 * ``UNAVAILABLE``:             not stored on any media (i.e., lost)
