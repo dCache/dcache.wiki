@@ -6,3 +6,4 @@ Welcome to the dcache wiki!
 * [[Message passing]]
 * [[Replicable services]]
 * [[OpenID Connect with dCache]]
+* [[Special Purpose NFS Dot-Commands]]
