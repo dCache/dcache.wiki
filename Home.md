@@ -7,4 +7,4 @@ Welcome to the dcache wiki!
 * [[Replicable services]]
 * [[OpenID Connect with dCache]]
 * [[NFS Dot-Commands]]
-* [Resilience](https://github.com/alrossi/dcache-server/wiki/Resilience)
+* [Resilience](https://github.com/dCache/dcache/wiki/Resilience)
