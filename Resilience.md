@@ -558,13 +558,14 @@ Now, just to spot check that everything is right with the world, let's examine t
 The storage class/unit for this file (`resilient-4.dcache-devel-test@enstore`) happens to require three copies; there are indeed three, plus the no-longer valid location which we just removed from resilience handling.
 
     NOTE:     removing a pool from a resilient pool group will not automatically 
-              delete the files it contains from either the pool or the namespace,
-              nor will it remove the system-owned sticky bits for these files.
+              delete the files it contains from the pool, nor will it remove
+              the system-owned sticky bits for these files (such behavior
+              would be unsafe).
 
     WARNING:  if a pool is moved from one resilient pool group to another, the 
-              replica counts for its files will be seen in the context of the new 
-              group; this will lead to the creation of new copies on the 
-              pools of the new group (without affecting the old copies).
+              replica counts for the added files will be seen in the context
+              of the new group, leading to the creation of the required number of              
+              copies on the pools of the new group (without affecting the previous copies).
 
 The removal of a pool from the `psu` using `psu remove pool <name>` will also remove the pool from the pool info listing in Resilience; however, if the pool keeps connecting (i.e., it has not been stopped), its entry will continue to appear in the PoolMonitor, and thus also in the internal resilience table.
 
