@@ -14,7 +14,7 @@ Get the  list of available capabilities corresponding to some specific quality o
 
 #####  Prerequisites
 
-The user must have granted access to the specified item. ????
+...
 
 #####  HTTP request
 ####  
@@ -52,7 +52,7 @@ GET /api/v1/qos-manegment/qos/
 | error  | String | "Permission denied" |
 ###
 
-#####  EXample
+#####  Example
 ### 2. GET Capability
 ###
 
@@ -69,7 +69,7 @@ A capabilities is described by the mean of structures listed in the following ta
 
 #####  Prerequisites
 
-The user must have granted read access to the specified item. ????
+The user must have granted access. ????
 
 #####  Response headers
 
@@ -173,12 +173,12 @@ Internal Server Error
 |name| Value | Description|
 |----------|:-------------|:------|
 | status | String |  "500" |
-| error  | String | "ineternal Server Error" |
+| error  | String | "internal Server Error" |
 
 ##### Example
 
 
-###  Get Current Satus 
+###  Get Current Status 
 
 Gets the current status of the object, (including transition status),  for the object specified by path.
 
@@ -216,7 +216,7 @@ The user is not authorized to make this transition
 | error  | String | "Permission denied" |
 
 
-The capabilitiesUri is not known/supported
+The specified capabilities is not known/supported
 
 
 |name| Value | Description|
@@ -238,7 +238,7 @@ The path does not exist
 | status | String |  "400" |
 | error  | String | "Bad Request" |
 
-or
+or this version- ? 
 
 |name| Value | Description|
 |----------|:-------------|:------|
@@ -250,7 +250,7 @@ Internal Server Error
 |name| Value | Description|
 |----------|:-------------|:------|
 | status | String |  "500" |
-| error  | String | "ineternal Server Error" |
+| error  | String | "internal Server Error" |
 
 
 ##### Example
@@ -305,7 +305,7 @@ The user is not authorized to make this transition
 | error  | String | "Permission denied" |
 
 
-The capabilitiesUri is not known/supported
+The capabilities is not known/supported
 
 
 |name| Value | Description|
@@ -338,7 +338,7 @@ Internal Server Error
 |name| Value | Description|
 |----------|:-------------|:------|
 | status | String |  "500" |
-| error  | String | "ineternal Server Error" |
+| error  | String | "internal Server Error" |
 
 
 #####  Example
