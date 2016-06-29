@@ -321,6 +321,7 @@ The specific transition is not supported
 | error  | String | "Not Implemented" |
 
 The path does not exist
+
 |name| Value | Description|
 |----------|:-------------|:------|
 | status | String |  "400" |
