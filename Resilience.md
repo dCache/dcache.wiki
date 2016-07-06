@@ -586,7 +586,7 @@ One could also disable the pool, let Resilience handle it as a `DOWN` pool, and 
            
 #### Add or remove a resilient group
 
-There is nothing special about adding or removing a resilient group.  Doing so will register the group in resilience as well:
+There is nothing special about adding or removing a resilient group.  Doing so will register the group inside Resilience as well:
 
     [fndcatemp2] (Resilience@resilienceDomain) admin > \sp psu create pgroup r-test-group -resilient
 
