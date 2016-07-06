@@ -88,7 +88,7 @@ Resilience communicates directly with Chimera, so `chimera.db.host` should be se
 While it is possible to run Resilience in the same domain as other services, memory requirements for resilience handling are fairly substantial, particularly for large installations.
 
 ***
-     BEST PRACTICE: We recommend at least 8GB of JMV heap be allocated; 16GB is preferable.
+     BEST PRACTICE: We recommend at least 8GB of JVM heap be allocated; 16GB is preferable.
                     Be sure to allow enough memory for the entire domain.
 *** 
 
