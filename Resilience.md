@@ -379,7 +379,7 @@ Finally, the two `ctrl` commands can be used to verify or reset basic configurat
 
 Only a few properties can be reset using the `ctrl` commands shown above.  Please consult the documentation in the `resilience.properties` defaults for a fuller explanation of the tuning issues which pertain to resilience.  If adjustments to the preset values are made, remember to ensure that enough database connections remain available to service both Chimera operations and Resilience operations, and that these be properly matched to the number of threads responsible for the various operations, in order to avoid contention (see again, the explanation in the default properties file).
 
-### Some typical scenarios [I]:  what happens when ...?
+### Some typical scenarios – 1:  what happens when ...?
 
 #### Resilience is initialized (service start)
 
@@ -449,7 +449,7 @@ Scans can take some time to complete, depending on how big the pool is.  If ther
 
 When a pool is scanned, a query is run against Chimera to collect all the `pnfsids` associated with `ONLINE` files on the given pool.  The scanning processes the results from the query via a cursor, so each file is checked and queued for treatment if necessary, in order.  This looping through the results can very easily take longer than it does for some of the operations it has created to be run and to complete.  But the total number of files to process is only known at the end of this loop.  So it is possible to see a value for the number of files processed so far before seeing the total.  Obviously, only when the total exists can the % value be computed.
 
-### Some typical scenarios [II]:  how do I ...?
+### Some typical scenarios – 2:  how do I ...?
 
 During the normal operation of a resilient installation of dCache, changes to the number of pools, along with the creation and removal of storage classes or pool groups, will undoubtedly be necessary.  The following describes the steps to take and what response to expect from the resilience service in each case.
 
