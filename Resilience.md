@@ -230,7 +230,7 @@ Through an admin command, one can enable and disable the recording of statistica
 
 The overview file can be accessed directly in the admin door via `diag history`:
 
-    CHECKPOINT                   |          NEWLOC        HZ      CHNG |          PNFSOP        HZ      CHNG       FAILED |         CHCKPTD
+    CHECKPOINT                   |          NEWLOC        HZ      CHNG |          FILEOP        HZ      CHNG       FAILED |         CHCKPTD
     Tue Jun 07 09:22:21 CDT 2016 |        65592310       512     1.94% |        65595972       516     2.88%           23 |              68
 
 As can be seen, the time of the snapshot is followed by a breakdown based on arriving (new) locations and triggered file operations; for each, the total (since the start of the resilience service) is given, along with the rate sampled over the last checkpoint interval, and the percentage change from the previous interval.  The number of failures and the entry count for the last snapshot are also reported.
