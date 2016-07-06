@@ -443,7 +443,7 @@ Note that Resilience always does the same thing on a scan, whether triggered by 
 
 Each will be treated as above.  By default, five scans are allowed to run simultaneously.  If there are more scans than five, they will continue in the `WAITING` state until a slot becomes available.
 
-Scans can take some time to complete, depending on how big the pool is.  If there is a `WAITING` scan which has not run yet when the periodic window for the scan expires, it will simply remain queued until if finally runs.
+Scans can take some time to complete, depending on how big the pool is.  If there is a `WAITING` scan which has not run yet when the periodic window for the scan expires, it will simply remain queued until it finally runs.
 
 ##### Why don't I see a value for the 'total' on the admin `pool ls` output for a `RUNNING` pool operation?
 
