@@ -425,7 +425,7 @@ The final step in initialization is to reload any operations from the checkpoint
 
 Resilience considers pools viable until they become unreadable.  If a pool is read-only, its files will still be counted as accessible replicas, and will be used as potential sources for copying (naturally, the pool is excluded as target for new copies).  Once a pool becomes entirely disabled, Resilience will mark it as `DOWN` and queue it for an eventual scan.  The scan will be activated as soon as the expiration of the grace period for that pool has been detected by the pool "watchdog" (which wakes up every three minutes by default).
 
-> When we speak of "scanning" a pool which is down or inaccessible, this is shorthand for a saying that Resilience runs a query against the namespace to find all the `pnfsids` which have `AccessLatency` = `ONLINE` and a `location` (copy) on that pool.  No actual interaction with the pool takes place.
+> **When we speak of "scanning" a pool which is down or inaccessible, this is shorthand for a saying that Resilience runs a query against the namespace to find all the `pnfsids` which have `AccessLatency` = `ONLINE` and a `location` (copy) on that pool.  No actual interaction with the pool takes place.**
 
 Once a scan is completed on a dead pool, no more scans will be done on it until its state changes.
 
