@@ -47,3 +47,144 @@ In fact, the `script` driver shipped with dCache is a subclass of `AbstractBlock
 
 ## Maven Archetype
 
+A Maven Archetype is a template for new Maven projects. We provide an archetype as a starting point for writing nearline storage plugins for dCache. To instantiate the archetype, run
+
+    $ mvn archetype:generate -DarchetypeCatalog=https://download.dcache.org/nexus/content/repositories/releases/
+
+Maven will prompt you to select an archetype from a list. Select `org.dcache:dcache-nearline-plugin-archetype`. Maven will then prompt you to enter a group ID (typically starts with a domain name under your control in reverse order, e.g. `org.example`), an artifact ID (which identifies your Maven project), a project version number, a Java package name (often starts with the group ID), a descriptive string, and a driver name that identifies it in the admin interface.
+
+The dCache version defaults to the archetype version. I can be altered by refusing to accept the entered values. This will cause Maven to prompt for the values a second time and this time is also prompts for the dCache version. This should rarely be necessary for a nearline storage plugin, as the SPI rarely changes. There is a good chance that your plugin will work with many different versions of dCache (we provide no guarantees though!).
+
+Example:
+
+```
+$ mvn archetype:generate -DarchetypeCatalog=https://download.dcache.org/nexus/content/repositories/releases/
+[INFO] Scanning for projects...
+[INFO]                                                                         
+[INFO] ------------------------------------------------------------------------
+[INFO] Building Maven Stub Project (No POM) 1
+[INFO] ------------------------------------------------------------------------
+[INFO] 
+[INFO] >>> maven-archetype-plugin:2.2:generate (default-cli) > generate-sources @ standalone-pom >>>
+[INFO] 
+[INFO] <<< maven-archetype-plugin:2.2:generate (default-cli) < generate-sources @ standalone-pom <<<
+[INFO] 
+[INFO] --- maven-archetype-plugin:2.2:generate (default-cli) @ standalone-pom ---
+[INFO] Generating project in Interactive mode
+[INFO] No archetype defined. Using maven-archetype-quickstart (org.apache.maven.archetypes:maven-archetype-quickstart:1.0)
+Choose archetype:
+1: https://download.dcache.org/nexus/content/repositories/releases/ -> org.dcache:xrootd4j-channelhandler-plugin-archetype (-)
+2: https://download.dcache.org/nexus/content/repositories/releases/ -> org.dcache:xrootd4j-authz-plugin-archetype (-)
+3: https://download.dcache.org/nexus/content/repositories/releases/ -> org.dcache:dcache-nearline-plugin-archetype (-)
+Choose a number or apply filter (format: [groupId:]artifactId, case sensitive contains): : 3
+Define value for property 'groupId': : org.example
+Define value for property 'artifactId': : test-nearlinestorage
+Define value for property 'version':  1.0-SNAPSHOT: : 
+Define value for property 'package':  org.example: : org.example.dcache
+[INFO] Using property: dcache = 2.16.5
+Define value for property 'description': : Test NearlineStorage to demonstrate the archetype
+Define value for property 'name':  org.example.dcache.test-nearlinestorage: : org.example.test       
+Confirm properties configuration:
+groupId: org.example
+artifactId: test-nearlinestorage
+version: 1.0-SNAPSHOT
+package: org.example.dcache
+dcache: 2.16.5
+description: Test NearlineStorage to demonstrate the archetype
+name: org.example.test
+ Y: : y
+[INFO] ----------------------------------------------------------------------------
+[INFO] Using following parameters for creating project from Archetype: dcache-nearline-plugin-archetype:2.16.5
+[INFO] ----------------------------------------------------------------------------
+[INFO] Parameter: groupId, Value: org.example
+[INFO] Parameter: artifactId, Value: test-nearlinestorage
+[INFO] Parameter: version, Value: 1.0-SNAPSHOT
+[INFO] Parameter: package, Value: org.example.dcache
+[INFO] Parameter: packageInPathFormat, Value: org/example/dcache
+[INFO] Parameter: package, Value: org.example.dcache
+[INFO] Parameter: version, Value: 1.0-SNAPSHOT
+[INFO] Parameter: name, Value: org.example.test
+[INFO] Parameter: dcache, Value: 2.16.5
+[INFO] Parameter: groupId, Value: org.example
+[INFO] Parameter: description, Value: Test NearlineStorage to demonstrate the archetype
+[INFO] Parameter: artifactId, Value: test-nearlinestorage
+[INFO] project created from Archetype in dir: /private/tmp/test-nearlinestorage
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time: 08:50 min
+[INFO] Finished at: 2016-07-14T10:28:50+02:00
+[INFO] Final Memory: 16M/304M
+[INFO] ------------------------------------------------------------------------
+```
+
+The result is a ready to compile Maven project:
+
+```
+$ cd test-nearlinestorage/
+$ tree
+.
+├── LICENSE.txt
+├── README.md
+├── pom.xml
+└── src
+    └── main
+        ├── assembly
+        │   └── plugin.xml
+        ├── defaults
+        │   └── org.example.test.properties
+        ├── docs
+        │   └── README.md
+        ├── java
+        │   └── org
+        │       └── example
+        │           └── dcache
+        │               ├── PluginNearlineStorage.java
+        │               └── PluginNearlineStorageProvider.java
+        └── resources
+
+10 directories, 8 files
+$ mvn package
+[INFO] Scanning for projects...
+[INFO]                                                                         
+[INFO] ------------------------------------------------------------------------
+[INFO] Building Test NearlineStorage to demonstrate the archetype 1.0-SNAPSHOT
+[INFO] ------------------------------------------------------------------------
+[INFO] 
+[INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ test-nearlinestorage ---
+[WARNING] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] Copying 0 resource
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.1:compile (default-compile) @ test-nearlinestorage ---
+[INFO] Changes detected - recompiling the module!
+[WARNING] File encoding has not been set, using platform encoding UTF-8, i.e. build is platform dependent!
+[INFO] Compiling 2 source files to /private/tmp/test-nearlinestorage/target/classes
+[INFO] 
+[INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ test-nearlinestorage ---
+[WARNING] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] skip non existing resourceDirectory /private/tmp/test-nearlinestorage/src/test/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.1:testCompile (default-testCompile) @ test-nearlinestorage ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- maven-surefire-plugin:2.12.4:test (default-test) @ test-nearlinestorage ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- maven-jar-plugin:2.4:jar (default-jar) @ test-nearlinestorage ---
+[INFO] Building jar: /private/tmp/test-nearlinestorage/target/test-nearlinestorage-1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- maven-assembly-plugin:2.6:single (make-assembly) @ test-nearlinestorage ---
+[INFO] Reading assembly descriptor: src/main/assembly/plugin.xml
+[INFO] Copying files to /private/tmp/test-nearlinestorage/target/test-nearlinestorage-1.0-SNAPSHOT
+[WARNING] Assembly file: /private/tmp/test-nearlinestorage/target/test-nearlinestorage-1.0-SNAPSHOT is not a regular file (it may be a directory). It cannot be attached to the project build for installation or deployment.
+[INFO] Building tar: /private/tmp/test-nearlinestorage/target/test-nearlinestorage-1.0-SNAPSHOT.tar.gz
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time: 1.510 s
+[INFO] Finished at: 2016-07-14T10:33:29+02:00
+[INFO] Final Memory: 23M/306M
+[INFO] ------------------------------------------------------------------------
+```
+
+The resulting tar file can be shipped to customers and unpackaged in `/usr/local/share/dcache/plugins`. Obviously you need to modify the generated files to do something useful first.
