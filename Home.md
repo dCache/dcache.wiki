@@ -8,3 +8,4 @@ Welcome to the dcache wiki!
 * [[OpenID Connect with dCache]]
 * [[NFS Dot-Commands]]
 * [Resilience](https://github.com/dCache/dcache/wiki/Resilience)
+* [[Restful API]]
