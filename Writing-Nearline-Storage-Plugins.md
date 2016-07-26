@@ -53,7 +53,7 @@ A Maven Archetype is a template for new Maven projects. We provide an archetype 
 
 Maven will prompt you to select an archetype from a list. Select `org.dcache:dcache-nearline-plugin-archetype`. Maven will then prompt you to enter a group ID (typically starts with a domain name under your control in reverse order, e.g. `org.example`), an artifact ID (which identifies your Maven project), a project version number, a Java package name (often starts with the group ID), a descriptive string, and a driver name that identifies it in the admin interface.
 
-The dCache version defaults to the archetype version. I can be altered by refusing to accept the entered values. This will cause Maven to prompt for the values a second time and this time is also prompts for the dCache version. This should rarely be necessary for a nearline storage plugin, as the SPI rarely changes. There is a good chance that your plugin will work with many different versions of dCache (we provide no guarantees though!).
+The dCache version defaults to the archetype version. It can be altered by refusing to accept the entered values. This will cause Maven to prompt for the values a second time and this time is also prompts for the dCache version. This should rarely be necessary for a nearline storage plugin, as the SPI rarely changes. There is a good chance that your plugin will work with many different versions of dCache (we provide no guarantees though!).
 
 Example:
 
