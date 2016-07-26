@@ -194,7 +194,7 @@ The resulting tar file can be shipped to customers and unpackaged in `/usr/local
 
 ## Examples
 
-The simplest functional nearline storage driver is probably the `copy` driver that ships with dCache. It sequentially copies the to and from another directory in the local file system. The main class is [`CopyNearlineStorage`](https://github.com/dCache/dcache/blob/2.16/modules/dcache/src/main/java/org/dcache/pool/nearline/filesystem/CopyNearlineStorage.java), although the bulk of the code is in the base class [`FileSystemNearlineStorage`](https://github.com/dCache/dcache/blob/2.16/modules/dcache/src/main/java/org/dcache/pool/nearline/filesystem/FileSystemNearlineStorage.java), itself a subclass of `AbstractBlockingNearlineStorage`.
+The simplest functional nearline storage driver is probably the `copy` driver that ships with dCache. It sequentially copies the replica to and from another directory in the local file system. The main class is [`CopyNearlineStorage`](https://github.com/dCache/dcache/blob/2.16/modules/dcache/src/main/java/org/dcache/pool/nearline/filesystem/CopyNearlineStorage.java), although the bulk of the code is in the base class [`FileSystemNearlineStorage`](https://github.com/dCache/dcache/blob/2.16/modules/dcache/src/main/java/org/dcache/pool/nearline/filesystem/FileSystemNearlineStorage.java), itself a subclass of `AbstractBlockingNearlineStorage`.
 
 For a more complicated example, check out the `script` driver. It demonstrates configurable concurrency. The main class is [`ScriptNearlineStorage`](https://github.com/dCache/dcache/blob/2.16/modules/dcache/src/main/java/org/dcache/pool/nearline/script/ScriptNearlineStorage.java). 
 
