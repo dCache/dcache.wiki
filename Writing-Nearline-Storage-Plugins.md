@@ -1,5 +1,3 @@
-Work In Progress
-
 # Nearline Storage Plugins
 
 Pools may copy files to nearline storage (flush) such as tape and recall those files at a later point (stage). To interface with such nearline storages, a driver is needed. The default driver shipped with dCache merely calls out to a configurable script. Although such scripts are easy to develop, the requirement to call out to an external script for every file being flushed to nearline storage or staged from nearline storage significantly limits the scalability of this approach. In particular for tape systems it is crucial to batch together recalls from tapes to minimize tape mounts, however a script invocation per file limits how many files can be recalled at a time.
