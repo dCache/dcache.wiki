@@ -7,5 +7,6 @@ Welcome to the dcache wiki!
 * [[Replicable services]]
 * [[OpenID Connect with dCache]]
 * [[NFS Dot-Commands]]
-* [Resilience](https://github.com/dCache/dcache/wiki/Resilience)
+* [[Writing Nearline Storage Plugins]]
+* [[Resilience]]
 * [[Restful API]]
