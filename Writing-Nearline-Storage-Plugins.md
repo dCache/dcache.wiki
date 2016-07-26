@@ -142,6 +142,9 @@ $ tree
         │               ├── PluginNearlineStorage.java
         │               └── PluginNearlineStorageProvider.java
         └── resources
+            └── META-INF
+                └── services
+                    └── org.dcache.pool.nearline.spi.NearlineStorageProvider
 
 10 directories, 8 files
 $ mvn package
