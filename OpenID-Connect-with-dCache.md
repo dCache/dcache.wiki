@@ -55,3 +55,16 @@ The two plugins above must be enabled in the gplazma.conf.
 
 Restart dCache and check that there are no errors in loading these gplazma plugins.
 
+### Third-Party Transfer with OpenID Connect Credentials
+
+Third-party transfer with OpenID Connect Credentials are also possible. dCache performs a token-exchange with the OpenID provider in order and obtain a new delegated bearer token for itself, which it can use (and refresh) to perform Third-party transfer.
+
+In order to perform a token-exchange, it requires the id and secret of a client registered to the OpenID Provider same as that of the bearer token (that was received with the COPY request).
+
+The client-id and client-secret of such a client can be set in the webdav properties as follows,
+
+> webdav.oidc.client.ids!provider.hostname : id of a client registered to an OpenId Provider
+
+> webdav.oidc.client.secrets!provider.hostname : client-secret corresponding the client-id specified above
+
+Here, **provider.hostname** must be replaced with a supported OpenID provider like accounts.google.com.
