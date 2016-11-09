@@ -765,4 +765,16 @@ Without the `-strict` flag, `disable` stops the message handling, passing off th
 
 ### Migrating from the Old Replica Manager to the new service
 
+The best way to illustrate what needs to be done is to start with a simple (single replica manager) setup.  Below we illustrate the differences between the original hybrid (tape + replicas) system and the way it should look under the Resilience service.  If the entire dCache installation was disk-only, then the changes are even simpler.  
+
 ![Migration Example](https://github.com/alrossi/dcache-miscellany/blob/master/docs/rm_migration.png)
+
+There are three steps to the migration process:
+
+1. Change AccessLatency and RetentionPolicy on current files and directories.
+1. Change the metadata for existing files on the resilient pools.
+1. Configure the poolmanager.conf with the necessary resilience attributes.
+
+If there were multiple replica managers, then there is an additional step to follow if these each had different minimum/maximum settings for the number of required copies:
+
+1. Create new storage units to capture the files which would be in each of the old resilient pool groups and set the resilience attributes accordingly.  This will also mean that appropriate storage class tags will need to be added to the directories linked to these groups.
