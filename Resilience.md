@@ -180,7 +180,7 @@ To continue with the above example, the tags which would be minimally required i
 
 It is possible to share pools between a resilient group and a group backed by an HSM.  The files can be mixed, and the HSM files will not be replicated.  This diagram illustrates a simple example:
 
-![Pool Sharing](https://github.com/alrossi/dcache-testing/blob/master/config/pool-sharing.png)
+![Pool Sharing](https://github.com/alrossi/dcache-miscellany/blob/master/docs/Slide4.png)
 
 Because Resilience checks whether the `AccessLatency` attribute is `ONLINE`, the `NEARLINE` files belonging to `hsmunit` are ignored.  This pertains to pool scans as well.  Thus 1A, 2A and 3A can contain both replicas and cached copies.
 
