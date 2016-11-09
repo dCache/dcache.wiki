@@ -765,25 +765,25 @@ Without the `-strict` flag, `disable` stops the message handling, passing off th
 
 ### Migrating from the Old Replica Manager to the new service
 
-The best way to illustrate what needs to be done is to start with a simple (single replica manager) setup.  Below we illustrate the differences between the original hybrid (tape + replicas) system and the way it should look under the Resilience service.  If the entire dCache installation was disk-only, then the changes are even simpler.  
+The best way to illustrate what needs to be done is to start with a simple (single replica manager) setup.  The diagram below shows the differences between the original hybrid (tape + replicas) system and the way it should look under the Resilience service.  
 
 ![Migration Example](https://github.com/alrossi/dcache-miscellany/blob/master/docs/rm_migration.png)
 
 There are three steps to the migration process:
 
-* Change AccessLatency and RetentionPolicy on current files and directories.
-* Change the metadata for existing files on the resilient pools and remove the ``lfs=precious`` setting.
+* Change AccessLatency and RetentionPolicy on current files and directories belonging to the resilient (disk-only) pools.
+* Change the metadata for existing files on the resilient pools and remove their ``lfs=precious`` setting.
 * Configure the poolmanager.conf with the necessary resilience attributes.
 
-If there were multiple replica managers, then there is an additional step to follow if these each had different minimum/maximum settings for the number of required copies:
+If there are multiple replica managers involved, then there is an additional step to follow if these each had different minimum/maximum settings for the number of required copies:
 
-* Create new storage units to capture the files which would be in each of the old resilient pool groups and set the resilience attributes accordingly.  This will also mean that appropriate storage class tags will need to be added to the directories linked to these groups.
+* Create new storage units to capture the files which would be in each of the resilient pool groups and set the resilience attributes accordingly.  This will also mean that appropriate storage class tags need to be added to the directories linked to these groups.
 
 #### Changing AccessLatency and RetentionPolicy
 
 The good news here is that dCache provides a python script (``/var/lib/dcache/migration/migrate_from_repman_to_resilience.py``) which will make all the necessary changes in the namespace directly.  These include marking all the appropriate files as ``REPLICA ONLINE`` and changing the corresponding tags on the appropriate directories so that future files have the correct storage attributes.
 
-The script takes as input a file containing a new-line separated list of the pools in the old resilient pool group.  Given that under the old replica manager it was not possible to share resilient pools with pools where files were written to tape, the script simply changes the attributes for all files it finds there.  The script also records the directories in which those replicas are found, and searches for the ancestors with the controlling AccessLatency and RetentionPolicy tags, changing them there (so that they propagate downward to the subdirectories which are supposed to inherit those tags).  Finally, the script outputs the list of parent directories for these files; this is for convenience, in case storage unit tags need to be added (fourth step above for multiple replica manager systems).
+The script takes as input a file containing a new-line separated list of the pools in the old resilient pool group.  Given that under the old replica manager it was not possible to share resilient pools with pools where files were written to tape, the script simply changes the attributes for all files it finds at each location.  The script also records the directories in which those replicas are found, and searches for the ancestors with the controlling AccessLatency and RetentionPolicy tags, changing them there (so that they propagate downward to the sub-directories which are supposed to inherit them).  Finally, the script outputs the list of parent directories for these files; this is for convenience, in case storage unit tags need to be added (fourth step above for multiple replica manager systems).
 
 > > It is recommended to run this script with dCache offline.
 
@@ -811,7 +811,7 @@ Then
 
     dcache start <pool domain>
 
-The reason for destroying the metadata is so that it get reloaded using the new file attribute settings – most importantly so that ``rep ls`` shows that the files have the sticky bit 'X' set.   You may, in fact, wish to verify this using the admin shell:
+The reason for destroying the metadata is so that it gets reloaded using the new file attribute settings – most importantly so that ``rep ls`` shows that the files have the sticky bit ('X') set.   You may, in fact, wish to verify this using the admin shell:
 
     \s resilient1 rep ls
 
@@ -822,4 +822,56 @@ Entries should all look similar to this:
     00004A372324122A40449577CDDE981E68AE <C-------X--L(0)[0]> 1181 si={...}
     000044951EDED57F4008AC8FBD23F1072D53 <C-------X--L(0)[0]> 1181 si={...}
 
+#### Changes to poolmanager.conf
+
+There are a several different scenarios here.
+
+##### Entirely disk-only with only one resilience requirement
+
+This monolithic case is the easiest to handle.
+
+* In poolmanager.conf, give the default storage unit the desired resilience setting:
+
+    psu set storage unit *@* -required=<number of copies>
+
+* Be sure to give any and all pool groups the -resilient flag:
+
+    psu create pgroup <name1> -resilient
+    psu create pgroup <name2> -resilient
+    ...
+
+* Finally, set the default AccessLatency and RetentionPolicy properties in the configuration file:
+
+    pnfsmanager.default-access-latency   = ONLINE
+    pnfsmanager.default-retention-policy = REPLICA
+
+##### The disk-only part has only one resilience requirement, but the system also has files which are written to tape.
+
+In this case, depending on what the relative proportions of tape-backed to disk-only storage are, you may wish to leave the default properties above at `NEARLINE CUSTODIAL`, or change them to `ONLINE REPLICA`.   In any case, one will need to distinguish between minimally two pool groups, and there will be the need for at least one storage unit to be defined.  Again, depending on what makes sense, one could make the default storage unit resilient or one could create a special resilient storage unit.  In the latter case, the tags corresponding to the storage information extraction for the underlying HSM will need to be set on the appropriate directories.
+
+As an example, here we would make the default non-resilient, and define a resilient group and storage unit, using the standard tags needed by the `org.dcache.chimera.namespace.ChimeraOsmStorageInfoExtractor`:
+
+    psu create pgroup resilient -resilient
+    psu create unit -store resilient:production@osm
+    psu set storage unit resilient:production@osm -required=2
+
+You will then need to link up in the usual manner this new unit to the new pool group, and then in the directories where files of this type will be written, define the tags:
+
+    echo "production" > ".(tag)(sGroup)"
+    echo "resilient" > ".(tag)(OSMTemplate)"
+
+If, on the other hand, you wish the default to remain the resilient group, then you would do something like:
+
+    psu set storage unit *@* -required=2
+    psu create pgroup tape
+    psu create unit -store tape:production@osm
+    
+again, linking the new tape group to the new tape storage class, and then on the directories used to store files on tape, do:
+
+    echo "production" > ".(tag)(sGroup)"
+    echo "tape" > ".(tag)(OSMTemplate)"
+
+##### Multiple different classes of resilience and/or tape.
+
+The procedures are identical to those above, except that additional storage class definitions and tags will be required.  More than two pool groups may or may not be necessary, depending on whether there are other pool or network characteristics on which the pool groupings are based.
 
