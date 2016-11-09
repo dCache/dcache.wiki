@@ -771,10 +771,55 @@ The best way to illustrate what needs to be done is to start with a simple (sing
 
 There are three steps to the migration process:
 
-1. Change AccessLatency and RetentionPolicy on current files and directories.
-1. Change the metadata for existing files on the resilient pools.
-1. Configure the poolmanager.conf with the necessary resilience attributes.
+* Change AccessLatency and RetentionPolicy on current files and directories.
+* Change the metadata for existing files on the resilient pools and remove the ``lfs=precious`` setting.
+* Configure the poolmanager.conf with the necessary resilience attributes.
 
 If there were multiple replica managers, then there is an additional step to follow if these each had different minimum/maximum settings for the number of required copies:
 
-1. Create new storage units to capture the files which would be in each of the old resilient pool groups and set the resilience attributes accordingly.  This will also mean that appropriate storage class tags will need to be added to the directories linked to these groups.
+* Create new storage units to capture the files which would be in each of the old resilient pool groups and set the resilience attributes accordingly.  This will also mean that appropriate storage class tags will need to be added to the directories linked to these groups.
+
+#### Changing AccessLatency and RetentionPolicy
+
+The good news here is that dCache provides a python script (``/var/lib/dcache/migration/migrate_from_repman_to_resilience.py``) which will make all the necessary changes in the namespace directly.  These include marking all the appropriate files as ``REPLICA ONLINE`` and changing the corresponding tags on the appropriate directories so that future files have the correct storage attributes.
+
+The script takes as input a file containing a new-line separated list of the pools in the old resilient pool group.  Given that under the old replica manager it was not possible to share resilient pools with pools where files were written to tape, the script simply changes the attributes for all files it finds there.  The script also records the directories in which those replicas are found, and searches for the ancestors with the controlling AccessLatency and RetentionPolicy tags, changing them there (so that they propagate downward to the subdirectories which are supposed to inherit those tags).  Finally, the script outputs the list of parent directories for these files; this is for convenience, in case storage unit tags need to be added (fourth step above for multiple replica manager systems).
+
+> > It is recommended to run this script with dCache offline.
+
+#### Changes on the resilient pools
+
+Unfortunately, the following procedure must currently be done by hand.  For each pool involved:
+
+    dcache stop <pool domain>
+    cp -r <path-to-pool>/meta <path-to-pool>/meta-bk
+    rm -f  <path-to-pool>/meta/*
+    cp <path-to-pool>/meta-bk/je.properties <path-to-pool>/meta
+
+In the layout file, find the pool stanza and remove the "lfs" setting:
+
+    [resilient1Domain]
+    ...
+    [resilient1Domain/pool]
+    pool.name=resilient1
+    pool.path=/diskd/res-pool-1
+    pool.wait-for-files=${pool.path}/setup
+    pool.lfs=precious                           <<<<<<<<<<<<<<<<<<<<<<< REMOVE THIS LINE
+    pool.tags=hostname=server1.example.org
+
+Then
+
+    dcache start <pool domain>
+
+The reason for destroying the metadata is so that it get reloaded using the new file attribute settings – most importantly so that ``rep ls`` shows that the files have the sticky bit 'X' set.   You may, in fact, wish to verify this using the admin shell:
+
+    \s resilient1 rep ls
+
+Entries should all look similar to this:
+
+    0000D0C444CD3E7B4F2381380CED9B7F7157 <C-------X--L(0)[0]> 1181 si={...}
+    0000896FC0AF172C4F0B8BCC52305BC1BA2C <C-------X--L(0)[0]> 1181 si={...}
+    00004A372324122A40449577CDDE981E68AE <C-------X--L(0)[0]> 1181 si={...}
+    000044951EDED57F4008AC8FBD23F1072D53 <C-------X--L(0)[0]> 1181 si={...}
+
+
