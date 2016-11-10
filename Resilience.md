@@ -793,6 +793,8 @@ On the pools, the `precious` files need to be changed to `cached + sticky`.
 
 > CORRECT SOLUTION FOR THIS PROCEDURE PENDING FURTHER DISCUSSION
 
+When the changes have completed, you will want to stop the pool(s) and remove the `precious` setting.
+
 In the layout file, find the pool stanza and remove the "lfs" setting:
 
     [resilient1Domain]
@@ -804,9 +806,7 @@ In the layout file, find the pool stanza and remove the "lfs" setting:
     pool.lfs=precious                      <<<<<<<<<<<<<<<<<<<<<<< REMOVE THIS LINE
     pool.tags=hostname=server1.example.org
 
-Then
-
-    dcache start <pool domain>
+Then restart the pool(s).
 
 You may also wish to verify that the changes have taken place using the admin shell:
 
