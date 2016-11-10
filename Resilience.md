@@ -763,7 +763,7 @@ Another potentially useful diagnostic procedure is to pause the handling of new 
 
 Without the `-strict` flag, `disable` stops the message handling, passing off the incoming messages to a file cache; when re-enabled, the messages are read back in.  This may help to determine if, for instance, pool scanning is making any progress by itself.
 
-### Migrating from the Old Replica Manager to the new service
+### Migrating from the old Replica Manager to the new service
 
 The best way to illustrate what needs to be done is to start with a simple (single replica manager) setup.  The diagram below shows the differences between the original hybrid (tape + replicas) system and the way it should look under the Resilience service.  
 
