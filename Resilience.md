@@ -792,8 +792,8 @@ The script is run (by default) on the host where the `chimera` database is locat
 Unfortunately, the following procedure must currently be done by hand.  For each pool involved:
 
     dcache stop <pool domain>
-    cp -r <path-to-pool>/meta <path-to-pool>/meta-bk
-    rm -f  <path-to-pool>/meta/*
+    mv <path-to-pool>/meta <path-to-pool>/meta-bk
+    mkdir <path-to-pool>/meta
     cp <path-to-pool>/meta-bk/je.properties <path-to-pool>/meta
 
 In the layout file, find the pool stanza and remove the "lfs" setting:
@@ -819,8 +819,7 @@ Entries should all look similar to this:
 
     0000D0C444CD3E7B4F2381380CED9B7F7157 <C-------X--L(0)[0]> 1181 si={...}
     0000896FC0AF172C4F0B8BCC52305BC1BA2C <C-------X--L(0)[0]> 1181 si={...}
-    00004A372324122A40449577CDDE981E68AE <C-------X--L(0)[0]> 1181 si={...}
-    000044951EDED57F4008AC8FBD23F1072D53 <C-------X--L(0)[0]> 1181 si={...}
+    ...
 
 #### Changes to `poolmanager.conf` and (possibly) to directory tags
 
@@ -830,20 +829,20 @@ There are several different scenarios here, depending on the target setup.
 
 This monolithic case is the easiest to handle.
 
-* In poolmanager.conf, give the default storage unit the desired resilience setting.
+* In `poolmanager.conf`, give the default storage unit the desired resilience setting.
 
-> Note: due to an oversight in the original version of resilience, support for defining resilience on the global *@* and class *@<class> units was not included.  This situation has been rectified in 2.16.17 and is indeed available in 3.0.0, so be sure to upgrade to those versions in order to use this feature.
+> Note: due to an oversight in the original version of resilience, support for defining resilience on the globbed global and class units was not included.  This situation has been rectified in 2.16.17 and is indeed available in 3.0.0, so be sure to upgrade to those versions in order to use this feature.
 
     psu set storage unit *@* -required=<number of copies>
 
 * Give any and all pool groups the -resilient flag:
-
+    
     psu create pgroup <name1> -resilient
     psu create pgroup <name2> -resilient
     ...
 
 * Finally, set the default `AccessLatency` and `RetentionPolicy` properties in the `dcache.conf` or layout file:
-
+    
     pnfsmanager.default-access-latency   = ONLINE
     pnfsmanager.default-retention-policy = REPLICA
 
