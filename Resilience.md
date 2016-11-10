@@ -789,12 +789,7 @@ The script is run (by default) on the host where the `chimera` database is locat
 
 #### Changes on the resilient pools
 
-Unfortunately, the following procedure must currently be done by hand.  For each pool involved:
-
-    dcache stop <pool domain>
-    mv <path-to-pool>/meta <path-to-pool>/meta-bk
-    mkdir <path-to-pool>/meta
-    cp <path-to-pool>/meta-bk/je.properties <path-to-pool>/meta
+> SOLUTION PENDING FURTHER DISCUSSION
 
 In the layout file, find the pool stanza and remove the "lfs" setting:
 
