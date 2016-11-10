@@ -795,7 +795,7 @@ On the pools, the `precious` files need to be changed to `cached + sticky`.
 
 When the changes have completed, you will want to stop the pool(s) and remove the `precious` setting.
 
-In the layout file, find the pool stanza and remove the "lfs" setting:
+In the layout file, find the pool stanza and remove the line with the "lfs" assignment:
 
     [resilient1Domain]
     ...
