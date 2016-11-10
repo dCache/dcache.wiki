@@ -837,7 +837,7 @@ This monolithic case is the easiest to handle.
 
 * Give all pool groups the -resilient flag:
 
-  This would include the default group.
+> This would include the default group.
   
     psu create pgroup <name1> -resilient
     psu create pgroup <name2> -resilient
@@ -845,7 +845,7 @@ This monolithic case is the easiest to handle.
 
 * Finally, set the default `AccessLatency` and `RetentionPolicy` properties:
 
-  Either in the `dcache.conf` or layout file, add:
+> Either in the `dcache.conf` or layout file, add:
 
     pnfsmanager.default-access-latency   = ONLINE
     pnfsmanager.default-retention-policy = REPLICA
