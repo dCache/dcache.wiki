@@ -854,9 +854,9 @@ This monolithic case is the easiest to handle.
 
 In this case, depending on what the relative proportions of tape-backed to disk-only storage are, you may wish to leave the default properties above at `NEARLINE CUSTODIAL`, or change them to `ONLINE REPLICA`.   
 
-In any case, one will need to distinguish minimally between two pool groups, and there will be the need for at least one storage unit to be defined.  Again, depending on what makes sense, you could make the default storage unit resilient or one could create a special resilient storage unit.  In the latter case, the tags corresponding to the storage information extraction for the underlying HSM will need to be set on the appropriate directories.
+In any case, one will need to distinguish minimally between two pool groups, and there will be the need for at least one storage unit to be defined.  Again, depending on what makes sense, you could make the default storage unit resilient or you could create a special resilient storage unit.  In the latter case, the tags corresponding to the storage information extraction for the underlying HSM will need to be set on the appropriate directories.
 
-As an example, here we would make the default non-resilient, and define a resilient group and storage unit, using the standard tags needed by the `org.dcache.chimera.namespace.ChimeraOsmStorageInfoExtractor`:
+As an example, the following makes the default non-resilient, and defines a resilient group and storage unit, using the standard tags needed by the `org.dcache.chimera.namespace.ChimeraOsmStorageInfoExtractor`:
 
     psu create pgroup resilient -resilient
     psu create unit -store resilient:production@osm
