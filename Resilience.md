@@ -835,14 +835,18 @@ This monolithic case is the easiest to handle.
 
     psu set storage unit *@* -required=<number of copies>
 
-* Give any and all pool groups the -resilient flag:
-    
+* Give all pool groups the -resilient flag:
+
+  This would include the default group.
+  
     psu create pgroup <name1> -resilient
     psu create pgroup <name2> -resilient
     ...
 
-* Finally, set the default `AccessLatency` and `RetentionPolicy` properties in the `dcache.conf` or layout file:
-    
+* Finally, set the default `AccessLatency` and `RetentionPolicy` properties:
+
+  Either in the `dcache.conf` or layout file, add:
+
     pnfsmanager.default-access-latency   = ONLINE
     pnfsmanager.default-retention-policy = REPLICA
 
