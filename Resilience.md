@@ -789,7 +789,9 @@ The script is run (by default) on the host where the `chimera` database is locat
 
 #### Changes on the resilient pools
 
-> SOLUTION PENDING FURTHER DISCUSSION
+On the pools, the `precious` files need to be changed to `cached + sticky`.
+
+> CORRECT SOLUTION FOR THIS PROCEDURE PENDING FURTHER DISCUSSION
 
 In the layout file, find the pool stanza and remove the "lfs" setting:
 
@@ -806,7 +808,7 @@ Then
 
     dcache start <pool domain>
 
-The reason for destroying the metadata is so that it gets reloaded using the new file attribute settings – most importantly so that ``rep ls`` shows that the files have the system sticky bit ('X') set.   You may, in fact, wish to verify this using the admin shell:
+You may also wish to verify that the changes have taken place using the admin shell:
 
     \s resilient1 rep ls
 
