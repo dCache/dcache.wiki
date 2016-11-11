@@ -772,28 +772,50 @@ The best way to illustrate what needs to be done is to start with a simple (sing
 There are three steps to the migration process:
 
 * Change **`AccessLatency`** and **`RetentionPolicy`** on current files and directories belonging to the resilient (disk-only) pools.
-* Change the metadata for existing files on the resilient pools and remove their ``lfs=precious`` setting.
+* Change the metadata for existing files on the resilient pools.
 * Configure the **`poolmanager.conf`** with the necessary resilience attributes.
 
 If there are multiple replica managers involved, then there is an additional step to follow if these each had different minimum/maximum settings for the number of required copies:
 
 * Either adapt existing storage units or create new ones to capture the files which would be in each of the resilient pool groups and set the resilience attributes accordingly on them.  This will also mean that appropriate storage class tags need to be added to the directories linked to these groups if they do not already exist.
 
+> This procedure can usually be accomplished on a live dCache system (see below for the one case which will require a pool restart), but the **_new resilience service as well as the old replica manager MUST NOT be running_**.
+
 #### Changing `AccessLatency` and `RetentionPolicy`
 
-The good news here is that dCache provides a python script (``/var/lib/dcache/migration/migrate_from_repman_to_resilience.py``) which will make all the necessary changes to the namespace directly.  These include marking all the appropriate files as ``REPLICA ONLINE`` and changing the corresponding tags on the appropriate directories so that future files have the correct storage attributes.
+dCache provides a python script (``/var/lib/dcache/migration/migrate_from_repman_to_resilience.py``) which will make all the necessary changes to the namespace directly.  These include marking all the appropriate files as ``REPLICA ONLINE`` and changing the corresponding tags on the appropriate directories so that future files have the correct storage attributes.
 
 The script is run (by default) on the host where the `chimera` database is located; it takes as input a file containing a new-line separated list of the pools in the old resilient pool group.  Given that under the old replica manager it was not possible to write both replicas and files needing to go to tape on the same pool, the script simply changes the attributes for all files it finds at each location.  The script also records the directories in which those replicas are found, and searches for the ancestors with the controlling `AccessLatency` and `RetentionPolicy` tags, changing them there (so that they propagate downward to the sub-directories which are supposed to inherit them).  Finally, the script outputs the list of parent directories for these files; _this is for convenience, in case storage unit tags need to be added (fourth step above for multiple replica manager systems)_.
 
-> > It is recommended to run this script with dCache offline.
-
 #### Changes on the resilient pools
 
-On the pools, the `precious` files need to be changed to `cached + sticky`.
+There are two separate issues to be addressed on the pools.  The first involves the `sticky` bits for permanent replicas and is the most important.  The second concerns `precious` files, and only becomes important if the original pools is to be re-purposed for sharing between resilient and non-resilient files.
 
-> CORRECT SOLUTION FOR THIS PROCEDURE PENDING FURTHER DISCUSSION
+##### (A) Ensure that all files have the sticky bit set.
 
-When the changes have completed, you will want to stop the pool(s) and remove the `precious` setting.
+Under the old replica manager a pool could not hold original copies of files that were supposed to go to tape; this was because original replicated files were written as `precious`, and the pool itself was configured not to try to write these files to tape and subsequently change their state to `cached` when they were flushed.  This means that replicas on these pools were either `precious` (the original) or `cached+sticky` (the copies).  If files which were cached but lacked the system sticky bit existed on these pools, it was because they got there by some other means (hot replication, for instance).  The old replica manager ignored these cached copies in its count of existing valid permanent copies.
+
+With the resilience system, things are a bit different.  The state of the file in the pool repository is not checked; a policy is enforced up front that any file that is cached without the sticky bit is only allowed onto the pool if it is a temporary copy of a non-resilient (i.e., CUSTODIAL NEARLINE) file.  While cached copies of resilient replicas should not exist on such pools, they may on the old pools.  
+
+If such copies are allowed to exist after migration, this could lead to data loss, because the new resilience service will count them as legitimate replicas, and may remove a copy which is sticky, leaving what it considered to be a permanent replica in a state susceptible to being swept and removed.   
+
+It is thus necessary to set the sticky bit on all the files on the pool before engaging the new resilience service.  The cached copies which were in excess will eventually be detected and removed by the periodic pool checks.
+
+Hence, for each pool in the resilient pool group, use the admin command:
+
+    rep set sticky -all
+
+##### (B) Dealing with the precious files.
+
+If you continue to use the original pool for resilient storage only, there is nothing further you need to do.  The new resilience service is indifferent to whether the file is classified as precious or cached on the pool.  What counts for it is that the file's `AccessLatency` is `ONLINE`.  We already took care of this in step one above.
+
+If, on the other hand, you intend to use this pool to store both resilient and non-resilient files, then there are two things which need to be done.  First, a migration job should be run which changes the precious state to cached+sticky.  This is a copy operation which is run as follows using the admin command on the pool:
+
+    migration copy -state=precious -smode=cached+system -tmode=cached+system -target=pgroup <pgroupname>
+
+Don't let the 'copy' here deceive:  the operation works such that it will change metadata on the source and only make a copy if it can't find one.
+
+When the migration job has completed, you need to remove the setting which stops precious files from being flushed to tape.
 
 In the layout file, find the pool stanza and remove the line with the "lfs" assignment:
 
@@ -806,9 +828,9 @@ In the layout file, find the pool stanza and remove the line with the "lfs" assi
     pool.lfs=precious                      <<<<<<<<<<<<<<<<<<<<<<< REMOVE THIS LINE
     pool.tags=hostname=server1.example.org
 
-Then restart the pool(s).
+Finally, you will need to restart the restart the pool(s).
 
-You may also wish to verify that the changes have taken place using the admin shell:
+After you are done applying one or both of these changes, you might wish to verify that the changes have taken place using the admin shell:
 
     \s resilient1 rep ls
 
@@ -816,7 +838,10 @@ Entries should all look similar to this:
 
     0000D0C444CD3E7B4F2381380CED9B7F7157 <C-------X--L(0)[0]> 1181 si={...}
     0000896FC0AF172C4F0B8BCC52305BC1BA2C <C-------X--L(0)[0]> 1181 si={...}
-    ...
+    OR
+    0000896FC0AF172C4F0B8BCC52305BC1BA2C <P-------X--L(0)[0]> 1181 si={...}
+
+If you did not apply the second change, you will still see precious files on the pool, but they will have the sticky bit set as well (as a consequence of the bulk operation on the repository). 
 
 #### Changes to `poolmanager.conf` and (possibly) to directory tags
 
