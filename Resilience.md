@@ -793,13 +793,13 @@ There are two separate issues to be addressed on the pools.  The first involves 
 
 ##### (A) Ensure that all files have the sticky bit set.
 
-Under the old replica manager a pool could not hold original copies of files that were supposed to go to tape; this was because original replicated files were written as `precious`, and the pool itself was configured not to try to write these files to tape and subsequently change their state to `cached` when they were flushed.  This means that replicas on these pools were either `precious` (the original) or `cached+sticky` (the copies).  If files which were `cached` but lacked the system `sticky` bit existed on these pools, it was because they got there by some other means (hot replication, for instance).  The old replica manager ignored these cached copies in its count of existing valid permanent copies.
+Under the old replica manager a pool could not hold original copies of files that were supposed to go to tape; this was because original replicated files were written as `precious`, and the pool itself was configured not to try to write these files to tape and subsequently change their state to `cached` when they were flushed.  This means that replicas on these pools were either `precious` (the original) or `cached+sticky` (the copies).  If files which were `cached` but lacked the system `sticky` bit existed on these pools, it was because they got there by some other means (hot replication, for instance).  The old replica manager ignored these `cached` copies in its count of existing valid permanent copies.
 
-With the new resilience service, things are a bit different.  The state of the file in the pool repository is not checked; a policy is enforced up front that any file that is cached without the sticky bit is only allowed onto the pool if it is a temporary copy of a non-resilient (i.e., CUSTODIAL NEARLINE) file.  While cached copies of resilient replicas should not exist on such pools, they may on the old pools.  
+With the new resilience service, things are a bit different.  The state of the file in the pool repository is not checked; a policy is enforced up front that any file that is `cached` without the `sticky` bit is only allowed onto the pool if it is a temporary copy of a non-resilient (i.e., `CUSTODIAL NEARLINE`) file.  While `cached` copies of resilient replicas should not exist on such pools, they may on the old pools.  
 
-If such copies are allowed to exist after migration, this could lead to data loss, because the new resilience service will count them as legitimate replicas, and may remove a copy which is sticky, leaving what it considered to be a permanent replica in a state susceptible to being swept and removed.   
+If such copies are allowed to exist after migration, this could lead to data loss, because the new resilience service will count them as legitimate replicas, and may remove a copy which is `sticky`, leaving what it considered to be a permanent replica in a state susceptible to being swept and removed.   
 
-It is thus necessary to set the sticky bit on all the files on the pool before engaging the new resilience service.  The cached copies which were in excess will eventually be detected and removed by the periodic pool checks.
+It is thus necessary to set the sticky bit on all the files on the pool before engaging the new resilience service.  The `cached` copies which are in excess will eventually be detected and removed by the periodic pool checks.
 
 Hence, for each pool in the resilient pool group, use the admin command:
 
@@ -807,15 +807,15 @@ Hence, for each pool in the resilient pool group, use the admin command:
 
 ##### (B) Dealing with the precious files.
 
-If you continue to use the original pool for resilient storage only, there is nothing further you need to do.  The new resilience service is indifferent to whether the file is classified as precious or cached on the pool.  What counts for it is that the file's `AccessLatency` is `ONLINE`.  We already took care of this in step one above.
+If you continue to use the original pool for resilient storage only, there is nothing further you need to do.  The new resilience service is indifferent to whether the file is classified as `precious` or `cached` on the pool.  What counts for it is that the file's `AccessLatency` is `ONLINE`.  We already took care of this in step one above.
 
-If, on the other hand, you intend to use this pool to store both resilient and non-resilient files, then there are two things which need to be done.  First, a migration job should be run which changes the precious state to cached+sticky, so that we can allow truly `precious` files written to the pool to be distinguished from the old resilient files.  This is a copy operation which is run as follows using the admin command on the pool:
+If, on the other hand, you intend to use this pool to store both resilient and non-resilient files, then there are two things which need to be done.  First, a migration job should be run which changes the `precious` state to `cached+sticky`, so that we can allow truly `precious` files written to the pool to be distinguished from the old resilient files.  This is a copy operation which is run as follows using the admin command on the pool:
 
     migration copy -state=precious -smode=cached+system -tmode=cached+system -target=pgroup <pgroupname>
 
 Don't let the 'copy' here deceive:  the operation works such that it will change metadata on the source and only make a copy if it can't find one, which should be a rare occurrence.
 
-When the migration job has completed, you will also need to remove the setting which stops precious files from being flushed to tape.
+When the migration job has completed, you will also need to remove the setting which stops `precious` files from being flushed to tape.
 
 In the layout file, find the pool stanza and remove the line with the "lfs" assignment:
 
@@ -841,7 +841,7 @@ Entries should all look similar to this:
     OR
     0000896FC0AF172C4F0B8BCC52305BC1BA2C <P-------X--L(0)[0]> 1181 si={...}
 
-If you did not apply the second change, you will still see precious files on the pool, but they will have the sticky bit set as well (as a consequence of the bulk operation on the repository). 
+If you did not apply the second change, you will still see `precious` files on the pool, but they will have the sticky bit set as well (as a consequence of the bulk operation on the repository).
 
 #### Changes to `poolmanager.conf` and (possibly) to directory tags
 
