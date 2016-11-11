@@ -809,13 +809,13 @@ Hence, for each pool in the resilient pool group, use the admin command:
 
 If you continue to use the original pool for resilient storage only, there is nothing further you need to do.  The new resilience service is indifferent to whether the file is classified as precious or cached on the pool.  What counts for it is that the file's `AccessLatency` is `ONLINE`.  We already took care of this in step one above.
 
-If, on the other hand, you intend to use this pool to store both resilient and non-resilient files, then there are two things which need to be done.  First, a migration job should be run which changes the precious state to cached+sticky.  This is a copy operation which is run as follows using the admin command on the pool:
+If, on the other hand, you intend to use this pool to store both resilient and non-resilient files, then there are two things which need to be done.  First, a migration job should be run which changes the precious state to cached+sticky, so that we can allow truly `precious` files written to the pool to be distinguished from the old resilient files.  This is a copy operation which is run as follows using the admin command on the pool:
 
     migration copy -state=precious -smode=cached+system -tmode=cached+system -target=pgroup <pgroupname>
 
-Don't let the 'copy' here deceive:  the operation works such that it will change metadata on the source and only make a copy if it can't find one.
+Don't let the 'copy' here deceive:  the operation works such that it will change metadata on the source and only make a copy if it can't find one, which should be a rare occurrence.
 
-When the migration job has completed, you need to remove the setting which stops precious files from being flushed to tape.
+When the migration job has completed, you will also need to remove the setting which stops precious files from being flushed to tape.
 
 In the layout file, find the pool stanza and remove the line with the "lfs" assignment:
 
@@ -828,7 +828,7 @@ In the layout file, find the pool stanza and remove the line with the "lfs" assi
     pool.lfs=precious                      <<<<<<<<<<<<<<<<<<<<<<< REMOVE THIS LINE
     pool.tags=hostname=server1.example.org
 
-Finally, you will need to restart the restart the pool(s).
+Finally, you will need to restart the pool(s) for this last change to take effect.
 
 After you are done applying one or both of these changes, you might wish to verify that the changes have taken place using the admin shell:
 
@@ -865,7 +865,11 @@ This monolithic case is the easiest to handle.
     psu create pgroup <name2> -resilient
     ...
 
-* Finally, set the default `AccessLatency` and `RetentionPolicy` properties:
+When the changes are complete, you will need to do (\sp = the `PoolManager`):
+
+    \sp reload -yes
+
+* Finally, (optionally) set the default `AccessLatency` and `RetentionPolicy` properties (this would require a restart, though):
 
 > Either in the `dcache.conf` or layout file, add:
 
