@@ -907,3 +907,5 @@ again, linking the new tape group to the new tape storage class, and then on the
 ##### Multiple classes of resilience and/or tape storage
 
 The procedures are identical to those above, except that additional storage class definitions and tags will be required.  More than two pool groups may or may not be necessary, depending on whether there are other pool or network characteristics on which the pool groupings are based.
+
+After you have completed the entire set of changes, the resilience service may be started.
