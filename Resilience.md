@@ -789,7 +789,7 @@ The script is run (by default) on the host where the `chimera` database is locat
 
 #### Changes on the resilient pools
 
-There are two separate issues to be addressed on the pools.  The first involves the `sticky` bits for permanent replicas and is the most important.  The second concerns `precious` files, and only becomes important if the original pools is to be re-purposed for sharing between resilient and non-resilient files.
+There are two separate issues to be addressed on the pools.  The first involves the `sticky` bits for permanent replicas and is the most important.  The second concerns `precious` files, and only becomes important if an original pool is to be re-purposed for sharing between resilient and non-resilient files.
 
 ##### (A) Ensure that all files have the sticky bit set.
 
