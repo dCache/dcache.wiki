@@ -809,6 +809,8 @@ Hence, for each pool in the resilient pool group, use the admin command:
 
 If you continue to use the original pool for resilient storage only, there is nothing further you need to do.  The new resilience service is indifferent to whether the file is classified as `precious` or `cached` on the pool.  What counts for it is that the file's `AccessLatency` is `ONLINE`.  We already took care of this in step one above.
 
+> In this case, you should **NOT** remove `lfs=precious` (as instructed for the second case below).  Otherwise, your logs will probably fill up with error messages about not being able to flush the precious files to tape, since there is presumably no HSM handler script running on this pool.
+
 If, on the other hand, you intend to use this pool to store both resilient and non-resilient files, then there are two things which need to be done.  First, a migration job should be run which changes the `precious` state to `cached+sticky`, so that we can allow truly `precious` files written to the pool to be distinguished from the old resilient files.  This is a copy operation which is run as follows using the admin command on the pool:
 
     migration copy -state=precious -smode=cached+system -tmode=cached+system -target=pgroup <pgroupname>
