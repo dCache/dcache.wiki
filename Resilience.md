@@ -847,7 +847,7 @@ If you did not apply the second change, you will still see `precious` files on t
 
 There are several different scenarios here, depending on the target setup.
 
-##### Entirely disk-only with only one resilience requirement
+##### (a) Entirely disk-only with only one resilience requirement
 
 This monolithic case is the easiest to handle.
 
@@ -865,7 +865,7 @@ This monolithic case is the easiest to handle.
     psu create pgroup <name2> -resilient
     ...
 
-When the changes are complete, you will need to do (\sp = the `PoolManager`):
+When the changes are complete, you will need to do (`\sp` = the `PoolManager`):
 
     \sp reload -yes
 
@@ -876,7 +876,7 @@ When the changes are complete, you will need to do (\sp = the `PoolManager`):
     pnfsmanager.default-access-latency   = ONLINE
     pnfsmanager.default-retention-policy = REPLICA
 
-##### The disk-only part has only one resilience requirement, but the system also has files which are written to tape.
+##### (b) The disk-only part has only one resilience requirement, but the system also has files which are written to tape.
 
 In this case, depending on what the relative proportions of tape-backed to disk-only storage are, you may wish to leave the default properties above at `NEARLINE CUSTODIAL`, or change them to `ONLINE REPLICA`.   
 
@@ -904,7 +904,7 @@ again, linking the new tape group to the new tape storage class, and then on the
     echo "production" > ".(tag)(sGroup)"
     echo "tape" > ".(tag)(OSMTemplate)"
 
-##### Multiple classes of resilience and/or tape storage
+##### (c) Multiple classes of resilience and/or tape storage
 
 The procedures are identical to those above, except that additional storage class definitions and tags will be required.  More than two pool groups may or may not be necessary, depending on whether there are other pool or network characteristics on which the pool groupings are based.
 
