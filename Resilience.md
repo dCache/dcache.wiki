@@ -799,7 +799,7 @@ With the new resilience service, things are a bit different.  The state of the f
 
 If such copies are allowed to exist after migration, this could lead to data loss, because the new resilience service will count them as legitimate replicas, and may remove a copy which is `sticky`, leaving what it considered to be a permanent replica in a state susceptible to being swept and removed.   
 
-It is thus necessary to set the sticky bit on all the files on the pool before engaging the new resilience service.  The `cached` copies which are in excess will eventually be detected and removed by the periodic pool checks.
+It is thus necessary to set the sticky bit on all the files on the pool before engaging the new resilience service.  The replicas which are in excess will eventually be detected and removed by the periodic pool checks.
 
 Hence, for each pool in the resilient pool group, use the admin command:
 
