@@ -104,7 +104,7 @@ A **resilient storage unit** is one where the `required` (copies) attribute is s
 
 A **resilient storage unit** must be linked to a **resilient pool group** for it to be acted upon.  When linked to a pool group which is not resilient, the storage unit requirements will be invisible to Resilience.
 
-Resilient replicas (belonging to **resilient storage unit**s) will, for this reason, only be found on **resilient pools** (belonging to a **resilient pool group**), though not all files on resilient pools are necessarily resilient (see below concerning shared pools).
+Resilient replicas (belonging to **resilient storage unit**s) will, for this reason, only be found on **resilient pools** (belonging to a **resilient pool group**), though not all files on resilient pools are necessarily resilient (see below concerning [shared pools](https://github.com/dCache/dcache/wiki/Resilience#pool-sharing)).
 
 Note that a file's `RetentionPolicy` is not limited to `REPLICA` in order for it to qualify as resilient; one may have `CUSTODIAL` files which are also given permanent on-disk copies (the 'Own Cloud' dCache instance running at DESY uses this configuration to maintain both hard replicas and a tape copy for each file).
 
