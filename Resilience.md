@@ -247,7 +247,7 @@ _Parent_ refers to a pool which is being scanned; new files have no parent. For 
 
 When the command `pool exclude <pools>` is used, the pool operation record is marked as `EXCLUDED`.  This can be observed when the `pool ls` command is issued.  Pools so marked are recorded to this file after each pool monitor state update (every 30 seconds).  This file is read in, again if it exists, at startup, so that previously excluded pools will continue to be treated as such.
 
-For pool exclusion, see the section below under typical scenarios.
+For pool exclusion, see the [section below](https://github.com/dCache/dcache/wiki/Resilience#exclude-a-pool-from-resilience-handling) under typical scenarios.
 
 ### Admin Commands
 
