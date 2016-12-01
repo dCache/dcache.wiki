@@ -2,6 +2,8 @@
 
 With version 2.16, dCache introduces a new service for creating and managing multiple permanent copies of a file.  This **resilience** service is intended to replace the **replica (manager)** service (see the _dCache Book_, [Chapter II.6](https://www.dcache.org/manuals/Book-2.14/config/cf-repman-fhs.shtml)).  While the latter continues to remain available in 2.16, it is considered deprecated.  Users are encouraged to adopt the resilience service as soon as possible, as the replica service will eventually be eliminated.
 
+For migration from the replica manager to resilience, see 
+
 ### The (original) Replica Manager: history and limitations
 
 From early on in its development, dCache has sought to provide for file durability and availability in the absence of a tertiary storage system.  The Replica Manager, or replica service, was created for this purpose.  It used pool-to-pool (`p2p`) copying to guarantee that the number of locations, or "replicas", for new files met at least a default minimum (2).  It would maintain this minimum by creating additional copies should one or more pools containing that file become unreadable, and by eliminating redundant replicas when the old locations once again became accessible.  The manager relied on a special pool group in order to distinguish pools under its control from the rest of the dCache installation; thanks to this partitioning, dCache could be run in what was referred to as "hybrid" mode, with replication coexisting alongside back-end storage and retrieval.
