@@ -2,7 +2,7 @@
 
 With version 2.16, dCache introduces a new service for creating and managing multiple permanent copies of a file.  This **resilience** service is intended to replace the **replica (manager)** service (see the _dCache Book_, [Chapter II.6](https://www.dcache.org/manuals/Book-2.14/config/cf-repman-fhs.shtml)).  While the latter continues to remain available in 2.16, it is considered deprecated.  Users are encouraged to adopt the resilience service as soon as possible, as the replica service will eventually be eliminated.
 
-For migration from the replica manager to resilience, see 
+For migration from the replica manager to resilience, see [below](https://github.com/dCache/dcache/wiki/Resilience#migrating-from-the-old-replica-manager-to-the-new-service). 
 
 ### The (original) Replica Manager: history and limitations
 
