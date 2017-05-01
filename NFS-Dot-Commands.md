@@ -99,8 +99,8 @@ Stores, retrieves and modifies the URI string(s) which define an HSM/tape locati
 ##### USAGE:
 
     cat ".(suri)(<file name>)"
-    echo [...] > ".(suri)(data001)"
-    echo [...] >> ".(suri)(data001)"
+    echo [...] > ".(suri)(<file name>)"
+    echo [...] >> ".(suri)(<file name>)"
 
 ##### RETURNS:
 
