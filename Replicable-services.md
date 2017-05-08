@@ -1,7 +1,7 @@
 # Highly Available dCache Services
 
 This document describes how to configure dCache servics in a high
-availability mode, avoiding single point of failures, rolling upgrades
+availability mode, avoiding single point of failures and thus enabling rolling upgrades
 and in some cases horizontal scalability.
 
 For this purpose, dCache services may be grouped into four categories:
