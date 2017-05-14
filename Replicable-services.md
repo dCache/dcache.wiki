@@ -34,7 +34,7 @@ separate document.
 
 The development team is working on means to expose the same pool
 storage through several pool cells, e.g. when using a cluster file
-system or a third party object store as the data backend. We can
+system or a third party object store as the data backend. We can, however, not
 provide any guarantees when that work will be completed.
 
 
