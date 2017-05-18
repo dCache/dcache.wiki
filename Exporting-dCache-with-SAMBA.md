@@ -157,7 +157,7 @@ At this point your samba server must be up-and-runnig!
 
 Known issues:
 -------------
-NFSv4 ACLs are not visible to the clients
-UNIX permissions are not visible to the clients
+ - NFSv4 ACLs are not visible to the clients
+ - UNIX permissions are not visible to the clients
 
 [1]: https://www.samba.org/samba/docs/man/manpages-3/idmap_tdb2.8.html
