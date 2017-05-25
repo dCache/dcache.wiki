@@ -90,7 +90,7 @@ The default topology is a simple star topology in which dCacheDomain is a core d
 
 This behavior is defined by the `dcache.broker.scheme` property, which defaults to `cells`.
 
-*2.17 and beyond*
+*3.0 and beyond*
 
 All domains default to being satellite domains. Unless some domain is explicitly marked as a core domain, domains will be disconnected from each other.
 
