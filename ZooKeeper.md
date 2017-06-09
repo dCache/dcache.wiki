@@ -70,7 +70,7 @@ The property defaults to `${dcache.broker.host}:${dcache.zookeeper.net.port}`. T
 
 *2.17 and beyond*
 
-The property default to `localhost:2181`. Except when deploying a single server installation, the property has to be defined on all dCache nodes to identify the ZooKeeper servers.
+The property defaults to `localhost:2181`. Except when deploying a single server installation, the property has to be defined on all dCache nodes to identify the ZooKeeper servers.
 
 ## Inspecting ZooKeeper through dCache
 
