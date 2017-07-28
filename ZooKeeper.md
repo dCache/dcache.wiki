@@ -52,13 +52,13 @@ FHS packages of dCache default to `/var/lib/dcache/zookeeper` for the ZooKeeper 
 
 We recommend deploying this domain on the same server as dCacheDomain and to place the zookeeperDomain earlier than the dCacheDomain in the layout file. It is valid to place the `zookeeper` service in a domain with other services, but for stability when restarting services we recommend decoupling ZooKeeper as much as possible.
 
-*2.17 and beyond*
+*≥3.0*
 
 We recommend deploying this domain on the same server as your core domain and to place the zookeeperDomain earlier than the core domain in the layout file. It is valid to place the `zookeeper` service in a domain with other services, but for stability when restarting services we recommend decoupling ZooKeeper as much as possible.
 
 ### Standalone ZooKeeper
 
-We recommend reading the [ZooKeeper admin guide](http://zookeeper.apache.org/doc/r3.4.8/zookeeperAdmin.html) for details on deploying ZooKeeper. Many Linux distributions have prepackaged ZooKeeper.
+We recommend reading the [ZooKeeper admin guide](https://zookeeper.apache.org/doc/current/zookeeperAdmin.html) for details on deploying ZooKeeper. Many Linux distributions have prepackaged ZooKeeper.
 
 ### Configuring dCache to connect to ZooKeeper
 
@@ -68,7 +68,7 @@ The `dcache.zookeeper.connection` property needs to be defined on every dCache s
 
 The property defaults to `${dcache.broker.host}:${dcache.zookeeper.net.port}`. Thus upon upgrade you may deploy ZooKeeper on the server currently hosting dCacheDomain. If ZooKeeper is deployed on a different server or a ZooKeeper cluster is used, the connection string needs to be altered on all dCache servers.
 
-*2.17 and beyond*
+*≥3.0*
 
 The property defaults to `localhost:2181`. Except when deploying a single server installation, the property has to be defined on all dCache nodes to identify the ZooKeeper servers.
 
@@ -84,7 +84,7 @@ If the ZooKeeper service is embedded inside dCache, the `zookeeper` cell can be 
 
 In version 2.16, ZooKeeper replaces the _location manager daemon_ that used to listen to UDP port 11111 in the dCacheDomain. This daemon allowed dCache domains to locate each other and create TCP connections to allow messages to be exchanged. Domains now use ZooKeeper instead of the _location manager daemon_. Separate TCP connections are still established for message passing.
 
-dCache 2.16 also still listens to UDP 11111 to allow older pools to interoperate with dCache 2.16. Support for this has been removed in dCache 2.17.
+dCache 2.16 also still listens to UDP 11111 to allow older pools to interoperate with dCache 2.16. Support for this has been removed in dCache 3.0.
 
 We expect that future updates will increase the use of ZooKeeper in dCache.
 
