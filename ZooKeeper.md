@@ -62,7 +62,7 @@ We recommend reading the [ZooKeeper admin guide](https://zookeeper.apache.org/do
 
 ### Configuring dCache to connect to ZooKeeper
 
-The `dcache.zookeeper.connection` property needs to be defined on every dCache server to identify the ZooKeeper server or servers. In a clustered ZooKeeper deployment this property is set to a comma separated list of ZooKeeper servers endpoints. The ZooKeeper admin guide should contain details on further configuration options that can be specified in the connection string; however, this seemed to be missing at the time of writing.  Instead, the ZooKeeper programmers guide [ZooKeeper Sessions](https://zookeeper.apache.org/doc/trunk/zookeeperProgrammers.html#ch_zkSessions) section contains some details.
+The `dcache.zookeeper.connection` property needs to be defined on every dCache server to identify the ZooKeeper server or servers. In a clustered ZooKeeper deployment this property is set to a comma separated list of ZooKeeper servers endpoints. The ZooKeeper admin guide should contain details on further configuration options that can be specified in the connection string; however, this seemed to be missing at the time of writing.  Instead, the ZooKeeper programmers guide [ZooKeeper Sessions](https://zookeeper.apache.org/doc/trunk/zookeeperProgrammers.html#ch_zkSessions) section contains some details (search for "connection string").
 
 *2.16*
 
