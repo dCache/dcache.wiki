@@ -37,7 +37,7 @@ ZooKeeper may be configured to require authentication, however dCache currently 
 
 Future versions of dCache may support authenticating with a ZooKeeper server and may support encrypted communication.
 
-As dCache currently does not support authentication, all information written into ZooKeeper will have no ACLs.  This means that site may switch off the ACL support, which ZooKeeper documentation claims will result in some performance benefits.  The overall benefit of this will likely be limited, unless the ZooKeeper nodes are heavily loaded.
+As dCache currently does not support authentication, all information written into ZooKeeper will have no ACLs.  This means that site may switch off the ACL support (the `skipACL` option), which ZooKeeper documentation claims will result in some performance benefits.  The overall benefit of this will likely be limited, unless the ZooKeeper nodes are heavily loaded.
 
 ## Configuration
 
@@ -66,7 +66,7 @@ We recommend reading the [ZooKeeper admin guide](https://zookeeper.apache.org/do
 
 The `dcache.zookeeper.connection` property needs to be defined on every dCache server to identify the ZooKeeper server or servers. In a clustered ZooKeeper deployment this property is set to a comma separated list of ZooKeeper servers endpoints. The ZooKeeper admin guide should contain details on further configuration options that can be specified in the connection string; however, this seemed to be missing at the time of writing.  Instead, the ZooKeeper programmers guide [ZooKeeper Sessions](https://zookeeper.apache.org/doc/trunk/zookeeperProgrammers.html#ch_zkSessions) section contains some details (search for "connection string").
 
-Each domain in dCache will connect to a single ZooKeeper endpoint.  If dCache is configured with multiple ZooKeeper endpoints, one is chosen at random.  Should that fail, another endpoint is used automatically.  Note that ZooKeeper places a limit on the number of concurrent connections from the same IP address.  Be sure that this number is large enough for the maximum number of domains running on a single dCache node.
+Each domain in dCache will connect to a single ZooKeeper endpoint.  If dCache is configured with multiple ZooKeeper endpoints, one is chosen at random.  Should that fail, another endpoint is used automatically.  Note that ZooKeeper places a limit on the number of concurrent connections from the same IP address (see `maxClientCnxns` configuration parameter).  Be sure that this number is large enough for the maximum number of domains running on a single dCache node.
 
 *2.16*
 
