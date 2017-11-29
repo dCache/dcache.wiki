@@ -5,7 +5,8 @@ The current systemd generator in dcache goes through the dcache configuration an
 
 
 ```$ sudo systemctl enable dcache.service
-Created symlink from /etc/systemd/system/default.target.wants/dcache.service to /lib/systemd/system/dcache.service.```
+Created symlink from /etc/systemd/system/default.target.wants/dcache.service to /lib/systemd/system/dcache.service.
+```
 
 
 Starting/stopping/restarting dCache
