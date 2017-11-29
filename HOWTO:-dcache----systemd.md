@@ -28,24 +28,61 @@ To see all domains /systemd units
 sudo systemctl list-dependencies  dcache.service
 ```
 
+Changing configuration
+----------------------
+
+When you change some dCache configuration, you may need to have the
+dynamic systemd units get regenerated, which is done by e.g.,
+```
+systemctl daemon-reload
+```
+Examples of when this is necessary:
+* whenever you add/remove/rename domains in the dcache config
+* whenever you want to change a small number of (as of now still)
+  dCache options, which are used in these unit files, most prominently
+  dcache.user.
+
+See /lib/systemd/system-generators/dcache-generator for a list of all dcache config options that are used in there. In all other cases it shouldn't be necessary.
+
 Caveat: dcache script vs. systemd
 ---------------------------------
 
 The dcache script it's subtly different to systemd. 
-  ```dcache (start|stop|restart)
-  ```
+```
+dcache (start|stop|restart)
+```
 is not the same as
-  ```systemctl (start|stop|restart) dcache.service```
+```
+systemctl (start|stop|restart) dcache.service
+```
 but rather
-  ```systemctl (start|stop|restart) dcache@someDomainName1.service
-  systemctl (start|stop|restart) dcache@someDomainName2.service`
-  `systemctl (start|stop|restart) dcache@someDomainName3.service`
+```
+systemctl (start|stop|restart) dcache@someDomainName1.service
+systemctl (start|stop|restart) dcache@someDomainName2.service
+systemctl (start|stop|restart) dcache@someDomainName3.service
+```
+
 for all domains that exist.
 
-That means, if you do:
-  `dcache start`
-first, then systemd, who is actually in charge, thinks dcache.service is NOT running so anything that would use that unit (or systemctl stop dcache.service) wouldn't work as it should.
+That means, if you do `dcache start` first, then systemd, which is actually in charge, thinks dcache.service is NOT running so anything that would use that unit (or systemctl stop dcache.service) wouldn't work as it should.
 
-SUGGESTION:
+**SUGGESTION**
 Don't use the dcache script for starting/stopping/restarting anymore.
+
+logging
+-------
+
+All services systems starts have their stdout/stderr connected to journald. Having the logs in  /var/log/dcache/ is still possible but needs to be configured between journald and rsyslog. 
+
+/etc/systemd/journald.conf should have ForwardToSyslog to yes. 
+
+To tail log of the dcache.service
+```
+$ sudo journalctl -f  -u dcache.service
+```
+
+To tail log of a specific domain
+```
+$ sudo journalctl -u dcache@dCacheDomain.service -f
+```
 
