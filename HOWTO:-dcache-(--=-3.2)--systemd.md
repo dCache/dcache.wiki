@@ -13,7 +13,7 @@ Starting/stopping/restarting dCache
 Systemd superseeds some dcache subcommands. e.g., start, restart, stop.
 caveat.
 
-To (re)start/stop all all dCache domains:
+To (re)start/stop all dCache domains:
 ```
 systemctl (start|stop|restart) dcache.service
 ```
