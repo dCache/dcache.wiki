@@ -32,12 +32,13 @@ Caveat: dcache script vs. systemd
 ---------------------------------
 
 The dcache script it's subtly different to systemd. 
-  `dcache (start|stop|restart)`
+  ```dcache (start|stop|restart)
+  ```
 is not the same as
-  `systemctl (start|stop|restart) dcache.service`
+  ```systemctl (start|stop|restart) dcache.service```
 but rather
-  `systemctl (start|stop|restart) dcache@someDomainName1.service`
-  `systemctl (start|stop|restart) dcache@someDomainName2.service`
+  ```systemctl (start|stop|restart) dcache@someDomainName1.service
+  systemctl (start|stop|restart) dcache@someDomainName2.service`
   `systemctl (start|stop|restart) dcache@someDomainName3.service`
 for all domains that exist.
 
