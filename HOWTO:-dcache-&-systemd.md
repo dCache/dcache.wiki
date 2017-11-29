@@ -69,7 +69,7 @@ That means, if you do `dcache start` first, then systemd, which is actually in c
 **SUGGESTION**
 Don't use the dcache script for starting/stopping/restarting anymore.
 
-logging
+Logging
 -------
 
 All services systems starts have their stdout/stderr connected to journald. Having the logs in  /var/log/dcache/ is still possible but needs to be configured between journald and rsyslog. 
