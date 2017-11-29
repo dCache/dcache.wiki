@@ -10,7 +10,7 @@ $ sudo systemctl enable dcache.service
 Starting/stopping/restarting dCache
 -----------------------------------
 
-Systemd superseeds some dcache subcommands. e.g., start, restart, stop.
+Systemd superseeds some dcache subcommands. e.g., start, restart, stop, watchdog.
 caveat.
 
 To (re)start/stop all dCache domains:
