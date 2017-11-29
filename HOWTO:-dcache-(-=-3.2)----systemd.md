@@ -5,9 +5,26 @@ The current systemd generator in dcache goes through the dcache configuration an
 
 ```
 $ sudo systemctl enable dcache.service
-Created symlink from /etc/systemd/system/default.target.wants/dcache.service to /lib/systemd/system/dcache.service.
 ```
-
 
 Starting/stopping/restarting dCache
 -----------------------------------
+Systemd superseeds some dcache subcommands. e.g., start, restart, stop.
+
+To (re)start/stop all domains:
+```
+systemctl (start|stop|restart) dcache.service
+```
+
+To operate on individual domain/cell domain:
+```
+systemctl (start|stop|restart) dcache@someDomainName.service
+```
+
+To see all domains /systemd units
+```
+sudo systemctl list-dependencies  dcache.service
+```
+
+
+
