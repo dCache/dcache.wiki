@@ -89,13 +89,14 @@ $ sudo journalctl -u dcache@dCacheDomain.service -f
 Logging in /var/log/dcache/
 ---------------------------
 
-Having the logs in  /var/log/dcache/ is still possible but needs to be configured between journald and rsyslog. 
-/etc/systemd/journald.conf should have ForwardToSyslog to yes. 
+Having the logs in `/var/log/dcache/` is still possible but needs to be configured between journald and rsyslog. 
 
-The /etc/rsyslog.d/30-dcache.conf file will forward the log in in /var/log/dcache/someDomainName.log
-and w/etc/logrotate.d/dcache will operate the log rotation of any  /var/log/dcache/*.log files.
+`/etc/systemd/journald.conf` should have `ForwardToSyslog` to `yes`. 
 
-**Warming:** This also means /var/log/dcache/someDomainName.log are now managed by rsyslogd.
+The `/etc/rsyslog.d/30-dcache.conf` file will forward the log in in `/var/log/dcache/someDomainName.log`
+and `/etc/logrotate.d/dcache` will operate the log rotation of any  `/var/log/dcache/*.log` files.
+
+**Warming:** This also means `/var/log/dcache/someDomainName.log` are now managed by rsyslogd.
 Deleting these log files, without restarting/HUPing rsyslogd will have rsyslogd continue to write to the deleted inode.
 
 
