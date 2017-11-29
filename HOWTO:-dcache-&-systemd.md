@@ -69,12 +69,10 @@ That means, if you do `dcache start` first, then systemd, which is actually in c
 **SUGGESTION**
 Don't use the dcache script for starting/stopping/restarting anymore.
 
-Logging
--------
+Logging in journald
+-------------------
 
-All services systems starts have their stdout/stderr connected to journald. Having the logs in  /var/log/dcache/ is still possible but needs to be configured between journald and rsyslog. 
-
-/etc/systemd/journald.conf should have ForwardToSyslog to yes. 
+All services systems starts have their stdout/stderr connected to journald. dCache, with the default logback config, should writes to stdout/err and systemd picks up, hands it over to journal.  
 
 To tail log of the dcache.service
 ```
@@ -85,4 +83,19 @@ To tail log of a specific domain
 ```
 $ sudo journalctl -u dcache@dCacheDomain.service -f
 ```
+
+**Caveat:** This does not include the billing, access or event log files, which are still written by dCache itself, respectively logback.
+
+Logging in /var/log/dcache/
+---------------------------
+
+Having the logs in  /var/log/dcache/ is still possible but needs to be configured between journald and rsyslog. 
+/etc/systemd/journald.conf should have ForwardToSyslog to yes. 
+
+The /etc/rsyslog.d/30-dcache.conf file will forward the log in in /var/log/dcache/someDomainName.log
+and w/etc/logrotate.d/dcache will operate the log rotation of any  /var/log/dcache/*.log files.
+
+**Warming:** This also means /var/log/dcache/someDomainName.log are now managed by rsyslogd.
+Deleting these log files, without restarting/HUPing rsyslogd will have rsyslogd continue to write to the deleted inode.
+
 
