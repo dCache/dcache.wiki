@@ -11,4 +11,4 @@ Welcome to the dcache wiki!
 * [[Resilience]]
 * [[Restful API]]
 * [[Zookeeper stunnel setup]]
-* [[ HOWTO: dcache (>3.2)+ systemd]]
+* [[ HOWTO: dcache (>3.2) + systemd]]
