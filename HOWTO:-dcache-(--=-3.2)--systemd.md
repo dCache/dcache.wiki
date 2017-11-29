@@ -31,3 +31,20 @@ sudo systemctl list-dependencies  dcache.service
 Caveat: dcache script vs. systemd
 ---------------------------------
 
+The dcache script it's subtly different to systemd. 
+  `dcache (start|stop|restart)`
+is not the same as
+  `systemctl (start|stop|restart) dcache.service`
+but rather
+  `systemctl (start|stop|restart) dcache@someDomainName1.service`
+  `systemctl (start|stop|restart) dcache@someDomainName2.service`
+  `systemctl (start|stop|restart) dcache@someDomainName3.service`
+for all domains that exist.
+
+That means, if you do:
+  `dcache start`
+first, then systemd, who is actually in charge, thinks dcache.service is NOT running so anything that would use that unit (or systemctl stop dcache.service) wouldn't work as it should.
+
+SUGGESTION:
+Don't use the dcache script for starting/stopping/restarting anymore.
+
