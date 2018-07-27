@@ -28,4 +28,4 @@ In order to allow the dCache door to act as source in a third-party copy, only a
 
 If, however, one wishes to write to dCache from an external (SLAC) server, or even write from one dCache xrootd door to another, then the pools must also be at version 4.2+. 
 
-This is because the xrootd protocol requires the destination to pull the file from the source.  The dCache xrootd transfer service active on the pool thus needs to have an embedded client which can read and then write to the pool.  Pools without this additional functionality will not be able to act as destination in a third-party transfer and an "tpc not supported" error will be reported if `--tpc only` is specified.
+This is because the xrootd protocol requires the destination to pull the file from the source.  The dCache xrootd transfer service active on the pool thus needs to have an embedded client which can read and then write to the pool.  Pools without this additional functionality will not be able to act as destination in a third-party transfer and a "tpc not supported" error will be reported if `--tpc only` is specified.
