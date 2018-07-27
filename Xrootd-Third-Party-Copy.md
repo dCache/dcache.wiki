@@ -16,9 +16,16 @@ Because authentication is enforced between the source and destination servers (e
 
 * all dCache write pools serving xrootd transfers must be configured for the gsi client plugin; this means defining the following property, either in the `dcache.conf` or layout file:
 
-`pool.mover.xrootd.tpc-authn-plugins=gsi`
+               `pool.mover.xrootd.tpc-authn-plugins=gsi`
 
 * a proxy certificate must be made available to any SLAC xrootd server being used (see the documentation at [the XrootD site](http://xrootd.org/docs.html).  
 
 The dCache GSI xrootd plugin automatically generates a proxy from the host certificate, but the SLAC server (which uses the SLAC client to read-write the file from the source when it is destination) needs the certificate to be generated (and renewed) externally (a common solution for this is to set up a cron job).
 
+## Incompatibilities
+
+In order to allow the dCache door to act as source in a third-party copy, only a few modifications of the code were necessary.  If all that is desired is to transfer files from dCache to a vanilla/SLAC server, then only the door version needs to be upgraded to 4.2+.
+
+If, however, one wishes to write to dCache from an external (SLAC) server, or even write from one dCache xrootd door to another, then the pools must also be at version 4.2+. 
+
+This is because the xrootd protocol requires the destination to pull the file from the source.  The dCache xrootd transfer service active on the pool thus needs to have an embedded client which can read and then write to the pool.  Pools without this additional functionality will not be able to act as destination in a third-party transfer and an "tpc not supported" error will be reported if `--tpc only` is specified.
