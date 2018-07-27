@@ -18,6 +18,7 @@ Because authentication is enforced between the source and destination servers (e
 
 `
  pool.mover.xrootd.tpc-authn-plugins=gsi
+
  xrootd.gsi.hostproxy=/etc/grid-security/hostproxy
 `
 
