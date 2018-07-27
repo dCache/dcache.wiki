@@ -20,7 +20,7 @@ Because authentication is enforced between the source and destination servers (e
 
 * a proxy certificate must be made available to any SLAC xrootd server being used as destination (see the documentation at [the XrootD site](http://xrootd.org/docs.html) on how to configure the server for this).  
 
-* the DNs for all the host certificates communicating with dCache (i.e., dCache door nodes and pool nodes, SLAC server nodes) must be mapped in gPlazma.
+* the DNs for all the host and/or proxy certificates communicating with dCache (i.e., dCache door nodes and pool nodes, SLAC server nodes) must be mapped in gPlazma.
 
 The dCache GSI xrootd plugin automatically generates a proxy from the host certificate, but the SLAC server (which uses the SLAC client to read-write the file from the source when it is destination) needs the certificate to be generated (and renewed) externally (a common solution for this is to set up a cron job).
 
