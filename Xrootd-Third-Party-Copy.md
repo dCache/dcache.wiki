@@ -2,11 +2,11 @@ Starting with dCache 4.2, native third-party transfers between dCache and anothe
 
 To enforce third-party copy, one must execute the transfer using
 
-`xrdcp --tpc only <source> <destination>`
+                `xrdcp --tpc only <source> <destination>`
 
 One can also try third party and fail over to one-hop two-party (through the client) by using
 
-`xrdcp --tpc first <source> <destination>`
+                `xrdcp --tpc first <source> <destination>`
 
 ## Changes to dCache configuration for authenticated (GSI) transfers
 
