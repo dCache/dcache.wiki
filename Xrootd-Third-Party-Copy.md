@@ -18,7 +18,7 @@ Because authentication is enforced between the source and destination servers (e
 
                `pool.mover.xrootd.tpc-authn-plugins=gsi`
 
-* a proxy certificate must be made available to any SLAC xrootd server being used (see the documentation at [the XrootD site](http://xrootd.org/docs.html).  
+* a proxy certificate must be made available to any SLAC xrootd server being used (see the documentation at [the XrootD site](http://xrootd.org/docs.html) on how to configure the server for this).  
 
 The dCache GSI xrootd plugin automatically generates a proxy from the host certificate, but the SLAC server (which uses the SLAC client to read-write the file from the source when it is destination) needs the certificate to be generated (and renewed) externally (a common solution for this is to set up a cron job).
 
