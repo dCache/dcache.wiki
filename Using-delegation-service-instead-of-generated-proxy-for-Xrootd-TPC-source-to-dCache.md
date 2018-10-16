@@ -164,4 +164,4 @@ The final step would then simply allow access to it directly by the `GSIClientAu
         pipeline.addLast(readHandler);
     }
 ```
-![](https://raw.githubusercontent.com/alrossi/dcache-miscellany/master/xrd-delegation.pdf)
+![](https://raw.githubusercontent.com/alrossi/dcache-miscellany/master/xrd-delegation.png)
