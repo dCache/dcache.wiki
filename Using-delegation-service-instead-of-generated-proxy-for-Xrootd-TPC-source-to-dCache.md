@@ -139,4 +139,28 @@ On the other side of the message communication, the `XrootdPoolRequestHandler`'s
                 }
 ```
 
-The proxy would be included in the constructor for the `TpcWriteDescriptor`, which would then use it to construct the `TpcClient`.
+The proxy would be included in the constructor for the `TpcWriteDescriptor`, which would then use it to construct the `XrootdTpcClient`.
+
+The final step would then simply allow access to it directly by the `GSIClientAuthenticationHandler` (or any other handler, if the code is to be generic), into which the client is already injected, rather than having the proxy be constructed by the `GSIClientAuthenticationFactory` as it currently is; the pipeline is built in the `XrootdTpcClient`:
+
+```
+ private void injectHandlers(ChannelPipeline pipeline,
+                                List<ChannelHandlerFactory> plugins,
+                                TpcSourceReadHandler readHandler)
+    {
+        pipeline.addLast("decoder", new XrootdClientDecoder(this));
+        pipeline.addLast("encoder", new XrootdClientEncoder(this));
+        AbstractClientRequestHandler handler = new TpcClientConnectHandler();
+        handler.setClient(this);
+        pipeline.addLast(handler);
+        for (ChannelHandlerFactory factory : plugins) {
+            ChannelHandler authHandler = factory.createHandler();
+            if (authHandler instanceof AbstractClientRequestHandler) {
+                ((AbstractClientRequestHandler)authHandler).setClient(this); <<<<<<<<
+            }
+            pipeline.addLast(authHandler);
+        }
+        readHandler.setClient(this);
+        pipeline.addLast(readHandler);
+    }
+```
