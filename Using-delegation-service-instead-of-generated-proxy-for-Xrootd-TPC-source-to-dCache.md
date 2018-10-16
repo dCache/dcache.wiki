@@ -164,3 +164,4 @@ The final step would then simply allow access to it directly by the `GSIClientAu
         pipeline.addLast(readHandler);
     }
 ```
+![](https://drive.google.com/file/d/1unn0A-uyhXa6aOLVjOVJXTaA0jNDXV7N/view?usp=sharing)
