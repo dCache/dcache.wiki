@@ -1,8 +1,12 @@
+## DESIGN CONSIDERATIONS
+
 We begin by noting the following:
 
 1. using the `PEMCredential` currently generated from the host certificate has the disadvantage that all pool DNs must be distributed to all the grid-mapfiles used by all the SLAC servers we would transfer files from into dCache.  
 1. SLAC is working on delegation from the `xrdcp` client, which presumably would pass the credential in some form in the request; hence extraction will probably be done on the door, because after redirect to the pool, the xrdcp client will not be using GSI.
 1. this means that in order to facilitate the change from an intermediate solution (using the delegation service) to using the proxy given us by `xrdcp`, it makes most sense to implement the extraction in the door, and pass the credential in serialized form via message (or as part of a serialized object contained in the message) to the pool's mover.  A good candidate for this is the `ProtocolInfo` object, which is constructed by the `Transfer` and given to the pool mover via a message.
+
+## HOW TO IMPLEMENT
 
 Webdav currently makes use of the delegation service by injecting the client into the 3rd-party-copy-filter:
 
@@ -164,4 +168,6 @@ The final step would then simply allow access to it directly by the `GSIClientAu
         pipeline.addLast(readHandler);
     }
 ```
+
+## DIAGRAM OF INTERACTIONS
 ![](https://raw.githubusercontent.com/alrossi/dcache-miscellany/master/xrd-delegation.png)
