@@ -171,3 +171,12 @@ The final step would then simply allow access to it directly by the `GSIClientAu
 
 ## DIAGRAM OF INTERACTIONS
 ![](https://raw.githubusercontent.com/alrossi/dcache-miscellany/master/xrd-delegation.png)
+
+
+### A POSSIBLE ALTERNATIVE
+
+Another option is just to put the credential client directly in the `XrootdDoor` class, and on transfer creation use the `Subject` to try to get the proxy, and pass it directly into the transfer as before.   That would save the caching mechanism.  
+
+This would mean that the XrootdTPCClient might well be made to hold an Object, and that the `GSIClientAuthenticationHandler` will just fail if that proxy is of the wrong type.  
+
+I avoided that solution because the whole proxy mechanism (in this context at least) seems to be specific to  GSI.  But this alternative certainly would comport fewer changes. 
