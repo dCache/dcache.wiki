@@ -52,7 +52,7 @@ Similarly, we can make this client available to the Xrootd server (as a field of
 
 Placing the client in the dCache `XrootdDoor` makes it directly available to the door when a transfer object is created.
 
-The strategy which seems to make most sense is a greedy + fail later one.  That is, for all write transfers, the Subject is used to try to pull in a proxy and pass it to the mover.  If there is no corresponding proxy, it is left unset; if the operation is third-party, it will eventually fail downstream.
+The strategy which seems to make most sense is a greedy + fail later one.  That is, for all write transfers, the `Subject` is used to try to pull in a proxy and pass it to the mover.  If there is no corresponding proxy, it is left unset; if the operation is third-party, it will eventually fail downstream.
 
 To get an X509 proxy, `webdav` does this:
 
@@ -62,9 +62,9 @@ return _credentialService.getDelegatedCredential(
                     20, MINUTES);
 ```
 
-The relevant info is extracted from the Subject (DN, primary Fqan).   There is an additional consideration, here, however.  Even though currently the only Crypto protocol supported by standard dCache modules for Xrootd is GSI, there should still be some minimal encapsulation as to the kind of proxy sought.
+The relevant info is extracted from the `Subject` (DN, primary Fqan).   There is an additional consideration, here, however.  Even though currently the only Crypto protocol supported by standard dCache modules for Xrootd is GSI, there should still be some minimal encapsulation as to the kind of proxy sought.
 
-It would also be convenient to optimize here using a Guava cache in the door from which the proxies are evicted every so often.  The cache loader would do the fetching from the delegation service according to some `Enum` parameter passed in as to type.  The tricky part may be determining what this parameter is.  This needs a little further investigation (it may be possible to determine this from the public keys in the Subject).
+It would also be convenient to optimize here using a Guava cache in the door from which the proxies are evicted every so often.  The cache loader would do the fetching from the delegation service according to some `Enum` parameter passed in as to type.  The tricky part may be determining what this parameter is.  This needs a little further investigation (it may be possible to determine this from the public keys in the `Subject`).
 
 As noted already, the process of passing the proxy along to the pool occurs during the doOnOpen of the `XrootdRedirectHandler`; in particular, when TPC to dCache is involved, the code path generates a write transfer to the pool:
 
