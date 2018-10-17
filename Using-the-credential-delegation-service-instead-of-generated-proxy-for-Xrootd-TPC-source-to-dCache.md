@@ -145,3 +145,5 @@ The final step would then simply allow access to it directly by the `GSIClientAu
 
 ## DIAGRAM OF INTERACTIONS
 ![](https://raw.githubusercontent.com/alrossi/dcache-miscellany/master/xrd-delegation.png)
+
+### Note:  in the diagram above, the cache and cache loader should actually be inside the door component.  There will probably be a containing class holding the cache plus the delegation service client.
