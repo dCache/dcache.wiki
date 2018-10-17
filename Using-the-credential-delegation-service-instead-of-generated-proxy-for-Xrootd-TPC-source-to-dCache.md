@@ -30,7 +30,7 @@ Webdav currently makes use of the delegation service by injecting the client int
       ...
   </bean>
 ```
-Similarly, we can make this client available to the Xrootd server:
+Similarly, we can make this client available to the Xrootd server (as a field of the `XrootdDoor`):
 
 ```
 <bean id="door" class="org.dcache.xrootd.door.XrootdDoor">
