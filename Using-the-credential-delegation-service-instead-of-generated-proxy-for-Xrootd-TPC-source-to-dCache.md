@@ -17,7 +17,7 @@ Webdav currently makes use of the delegation service by injecting the client int
       <property name="destination" value="${webdav.credential-service.topic}"/>
       <property name="timeout" value="${webdav.credential-service.timeout}"/>
       <property name="timeoutUnit" value="${webdav.credential-service.timeout.unit}"/>
-  </bean>
+</bean>
 ...
 <bean id="credential-service-client" class="org.dcache.webdav.transfer.CredentialServiceClient">
       <description>Client for credential service</description>
@@ -33,14 +33,21 @@ Webdav currently makes use of the delegation service by injecting the client int
 Similarly, we can make this client available to the Xrootd server (as a field of the `XrootdDoor`):
 
 ```
+<bean id="credential-service-stub" class="org.dcache.cells.CellStub">
+      <description>Credential service communication stub</description>
+      <property name="destination" value="${xrootd.credential-service.topic}"/>
+      <property name="timeout" value="${xrootd.credential-service.timeout}"/>
+      <property name="timeoutUnit" value="${xrootd.credential-service.timeout.unit}"/>
+</bean>
+<bean id="credential-service-client" class="org.dcache.webdav.transfer.CredentialServiceClient">
+      <description>Client for credential service</description>
+      <property name="topicStub" ref="credential-service-stub"/>  
+</bean>
+
 <bean id="door" class="org.dcache.xrootd.door.XrootdDoor">
     <description>Gateway between xrootd protocol handler and dCache</description>
     ...
-    <bean id="credential-service-client" class="org.dcache.webdav.transfer.CredentialServiceClient">
-      <description>Client for credential service</description>
-      <property name="topicStub" ref="credential-service-stub"/>
-      <property name="credentialServiceClient" ref="credential-service-client"/>
-    </bean>
+    <property name="credentialServiceClient" ref="credential-service-client"/> 
 ```
 
 Placing the client in the dCache `XrootdDoor` makes it directly available to the door when a transfer object is created.
