@@ -66,7 +66,7 @@ The relevant info is extracted from the `Subject` (DN, primary Fqan).   There is
 
 It would also be convenient to optimize here using a Guava cache in the door from which the proxies are evicted every so often.  The cache loader would do the fetching from the delegation service according to some `Enum` parameter passed in as to type.  The tricky part may be determining what this parameter is.  This needs a little further investigation (it may be possible to determine this from the public keys in the `Subject`).
 
-As noted already, the process of passing the proxy along to the pool occurs during the doOnOpen of the `XrootdRedirectHandler`; in particular, when TPC to dCache is involved, the code path generates a write transfer to the pool:
+As noted already, the process of passing the proxy along to the pool occurs during the `doOnOpen` of the `XrootdRedirectHandler`; in particular, when TPC to dCache is involved, the code path generates a write transfer to the pool:
 
 ```
                 transfer = _door.write(remoteAddress, path,
