@@ -39,6 +39,7 @@ Similarly, we can make this client available to the Xrootd server (as a field of
     <bean id="credential-service-client" class="org.dcache.webdav.transfer.CredentialServiceClient">
       <description>Client for credential service</description>
       <property name="topicStub" ref="credential-service-stub"/>
+      <property name="credentialServiceClient" ref="credential-service-client"/>
     </bean>
 ```
 
