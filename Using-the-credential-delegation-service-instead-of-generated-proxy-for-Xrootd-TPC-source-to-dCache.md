@@ -44,7 +44,7 @@ Similarly, we can make this client available to the Xrootd server (as a field of
 
 Placing the client in the dCache `XrootdDoor` makes it directly available to the door when a transfer object is created.
 
-The strategy which seems to make most sense is a greedy + fail later one.  That is, for all write transfers, the Subject is used to try to pull in a proxy and pass it to the mover.  I there is no corresponding proxy, it is left unset; if the operation is third-party, it will eventually fail downstream.
+The strategy which seems to make most sense is a greedy + fail later one.  That is, for all write transfers, the Subject is used to try to pull in a proxy and pass it to the mover.  If there is no corresponding proxy, it is left unset; if the operation is third-party, it will eventually fail downstream.
 
 To get an X509 proxy, `webdav` does this:
 
