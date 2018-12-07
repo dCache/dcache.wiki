@@ -47,7 +47,7 @@ In fact, the `script` driver shipped with dCache is a subclass of `AbstractBlock
 
 A Maven Archetype is a template for new Maven projects. We provide an archetype as a starting point for writing nearline storage plugins for dCache. To instantiate the archetype, run
 
-    $ mvn archetype:generate -DarchetypeCatalog=https://download.dcache.org/nexus/content/repositories/releases/
+    $ mvn archetype:generate
 
 Maven will prompt you to select an archetype from a list. Select `org.dcache:dcache-nearline-plugin-archetype`. Maven will then prompt you to enter a group ID (typically starts with a domain name under your control in reverse order, e.g. `org.example`), an artifact ID (which identifies your Maven project), a project version number, a Java package name (often starts with the group ID), a descriptive string, and a driver name that identifies it in the admin interface.
 
