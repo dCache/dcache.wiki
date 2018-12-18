@@ -8,6 +8,5 @@ This wiki contains various bits of information that are only now being integrate
 * [[NFS Dot-Commands]]
 * [[Writing Nearline Storage Plugins]]
 * [[Resilience]]
-* [[Restful API]]
 * [[Zookeeper stunnel setup]]
 * [[HOWTO: dcache & systemd]]
