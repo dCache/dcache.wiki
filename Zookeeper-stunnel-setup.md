@@ -1,3 +1,10 @@
+**Obsolete documentation**
+
+This wiki contains various bits of information that have meanwhile been integrated into our main body of documentation, [The dCache Book](https://www.dcache.org/manuals/Book-5.0/). These texts will be removed from here during early 2019 in order to avoid fragmentation of the documentation.
+
+***
+
+
 # Secure Tunnel for dCache Domains to Zookeeper Cluster
 
 Zookeeper 3.4.x does not accept TLS encrypted traffic from clients. The support for TLS has been added to the Zookeeper 3.5.x with [ZOOKEEPER-2125](https://issues.apache.org/jira/browse/ZOOKEEPER-2125). However, the 3.5.x release is still in alpha. With the absence of support for TLS in the stable Zookeeper release, we have reached for an alternate solution based on `stunnel` to encrypt the traffic between clients and Zookeeper cluster. The steps to configure stunnel are laid down below.
