@@ -1,6 +1,11 @@
-This wiki contains various bits of information that are only now being integrated into our main body of documentation, The dCache Book. Once these texts are integrated there, they will be removed from this wiki in order to avoid duplicates.
+**Obsolete documentation**
 
-### Documentation
+This wiki contains various bits of information that have meanwhile been integrated into our main body of documentation, [The dCache Book](https://www.dcache.org/manuals/Book-5.0/). These texts will be removed from here during early 2019 in order to avoid fragmentation of the documentation.
+
+***
+
+
+### Documentation on special topics
 
 * [[Message passing]]
 * [[Replicable services]]
