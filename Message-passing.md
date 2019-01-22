@@ -1,3 +1,10 @@
+**Obsolete documentation**
+
+This wiki contains various bits of information that have meanwhile been integrated into our main body of documentation, [The dCache Book](https://www.dcache.org/manuals/Book-5.0/). These texts will be removed from here during early 2019 in order to avoid fragmentation of the documentation.
+
+***
+
+
 # Message passing
 
 dCache relies heavily on an in-house message passing system called cells. Services in dCache are implemented as cells. Cells run inside domains and cells communicate by passing messages to each other. Domains are connected through cell tunnels which exchange messages over TCP.
