@@ -10,8 +10,6 @@ This wiki contains various bits of information that have meanwhile been integrat
 * [[Message passing]]
 * [[Replicable services]]
 * [[OpenID Connect with dCache]]
-* [[NFS Dot-Commands]]
 * [[Writing Nearline Storage Plugins]]
 * [[Resilience]]
 * [[Zookeeper stunnel setup]]
-* [[HOWTO: dcache & systemd]]
