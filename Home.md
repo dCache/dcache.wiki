@@ -9,7 +9,6 @@ This wiki contains various bits of information that have meanwhile been integrat
 
 * [[Message passing]]
 * [[Replicable services]]
-* [[OpenID Connect with dCache]]
 * [[Writing Nearline Storage Plugins]]
 * [[Resilience]]
 * [[Zookeeper stunnel setup]]
