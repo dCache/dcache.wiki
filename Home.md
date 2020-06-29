@@ -9,6 +9,5 @@ This wiki contains various bits of information that have meanwhile been integrat
 
 * [[Message passing]]
 * [[Replicable services]]
-* [[Writing Nearline Storage Plugins]]
 * [[Resilience]]
 * [[Zookeeper stunnel setup]]
