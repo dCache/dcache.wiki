@@ -42,7 +42,7 @@ Apparently it affects indexed string columns.
 
 The same issue will be encountered if you just upgrade your DB host from SL7 to EL{8,9}.
 
-So, there are two ways of handling postgresql when upgrading OS:
+So, there are three ways of handling postgresql when upgrading OS:
 
 * do dump before OS upgrade / restore after OS upgrade (may take a long time).
 * REINDEX the indexes after running OS upgrade. This is faster than dump/restore. 
