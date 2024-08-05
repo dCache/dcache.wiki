@@ -62,19 +62,14 @@ QUERY="SELECT DISTINCT \
        JOIN pg_collation c ON coll=c.oid \
        WHERE collprovider IN ('d', 'c') AND collname NOT IN ('C', 'POSIX')"
 
-dbs="chimera qos monitor"
-for db in $dbs
+psql -t -F ' ' -A -U postgres chimera -c "${QUERY}" 2>/dev/null | while read table index collname ref
 do
-    psql -t -F ' ' -A -U enstore $db -c "${QUERY}" 2>/dev/null | while read table index collname ref
-    do
-        t0=`date +"%s"`
-        echo $index
-        psql -t -F ' ' -A -U enstore $db -c "REINDEX INDEX ${index}" 2>/dev/null
-        t1=`date +"%s"`
-        dt=$((t1-t0))
-        echo "${db} ${index} Took ${dt} seconds"
-    done
-    psql -t -F ' ' -A -U enstore $db -c "ALTER DATABASE $db REFRESH COLLATION VERSION" 
+    t0=`date +"%s"`
+    psql -t -F ' ' -A -U postgres chimera -c "REINDEX INDEX ${index}" 2>/dev/null
+    t1=`date +"%s"`
+    dt=$((t1-t0))
+    echo "${db} ${index} Took ${dt} seconds"
+    psql -t -F ' ' -A -U postgres chimera -c "ALTER DATABASE $db REFRESH COLLATION VERSION" 
 done
 ```
 
