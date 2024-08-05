@@ -38,7 +38,7 @@ The issue is due to change in glibc collation between EL7 and EL8 (and possibly 
 
 https://wiki.postgresql.org/wiki/Locale_data_changes
 
-Apparently in affects indexed string columns. 
+Apparently it affects indexed string columns. 
 
 The same issue will be encountered if you just upgrade your DB host from SL7 to EL{8,9}.
 
