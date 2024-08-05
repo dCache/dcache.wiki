@@ -17,10 +17,10 @@ To minimize downtime the following plan was executed:
  
 * short downtime to run `pg_upgrade` from 11 to 15
 * setup stream replication to new Alma9 host 
-* one day just prompte replica on new Alma9 host to be master
+* one day just promote replica on new Alma9 host to be the master
 
 This worked seemingly well, but on attempt to connect to replca db 
-the following warning is seen:
+the following warning was seen:
 
 ```
 # psql -U enstore chimera
@@ -32,6 +32,7 @@ Type "help" for help.
 
 chimera=# 
 ```
+
 The replication seem to be working (as evidenced by comparing master and replica and observing data catching up). 
 The issue is due to change in glibc collation between EL7 and EL8 (and possibly 9). The problem is summarized here:
 
