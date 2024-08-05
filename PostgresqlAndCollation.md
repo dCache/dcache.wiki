@@ -96,5 +96,5 @@ WHERE collprovider IN ('d', 'c') AND collname NOT IN ('C', 'POSIX');
 (9 rows)
 ```
 
-Then can be reindexed in paralle. In our case (1.2B entries in `t_inodes` table running REINDEX in parallel took about 2 hours.
+These indexes can be reindexed in parallel. In our case (1.2B entries in `t_inodes` table running REINDEX in parallel took about 2 hours.
 
