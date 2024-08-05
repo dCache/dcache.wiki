@@ -69,7 +69,7 @@ do
         psql -t -F ' ' -A -U enstore $db -c "REINDEX INDEX ${index}" 2>/dev/null
         t1=`date +"%s"`
         dt=$((t1-t0))
-        echo "${db} ${index} Took $dt seconds, `date +"%d %H:%M:%S" -ud @${dt}`"
+        echo "${db} ${index} Took ${dt} seconds"
     done
     psql -t -F ' ' -A -U enstore $db -c "ALTER DATABASE $db REFRESH COLLATION VERSION" 
 done
