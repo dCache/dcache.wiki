@@ -44,8 +44,9 @@ The same issue will be encountered if you just upgrade your DB host from SL7 to 
 
 So, there are two ways of handling postgresql when upgrading OS:
 
-* do dump before OS upgrade / restore after OS upgrade (may take a long time)
+* do dump before OS upgrade / restore after OS upgrade (may take a long time).
 * REINDEX the indexes after running OS upgrade. This is faster than dump/restore. 
+* use logical replication 
 
 
 We used the following script to reindex indexes:
