@@ -52,7 +52,7 @@ So, there are three ways of handling postgresql when upgrading OS:
 We used the following script to reindex indexes:
 
 ```
-#/bin/bash
+#!/bin/bash
 
 QUERY="SELECT DISTINCT \
        indrelid::regclass::text, \
