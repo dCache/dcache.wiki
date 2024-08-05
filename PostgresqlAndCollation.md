@@ -40,10 +40,13 @@ https://wiki.postgresql.org/wiki/Locale_data_changes
 
 Apparently in affects indexed string columns. 
 
-So.... There are two ways of handling when upgrading OS:
+The same issue will be encountered if you just upgrade your DB host from SL7 to EL{8,9}.
 
-* do dump/restore (may take a long time)
+So, there are two ways of handling postgresql when upgrading OS:
+
+* do dump before OS upgrade / restore after OS upgrade (may take a long time)
 * REINDEX the indexes after running OS upgrade. This is faster than dump/restore. 
+
 
 We used the following script to reindex indexes:
 
