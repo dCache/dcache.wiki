@@ -23,7 +23,7 @@ This worked seemingly well, but on attempt to connect to replca db
 the following warning was seen:
 
 ```
-# psql -U enstore chimera
+# psql -U postgres chimera
 WARNING:  database "chimera" has a collation version mismatch
 DETAIL:  The database was created using collation version 2.17, but the operating system provides version 2.34.
 HINT:  Rebuild all objects in this database that use the default collation and run ALTER DATABASE chimera REFRESH COLLATION VERSION, or build PostgreSQL with the right library version.
