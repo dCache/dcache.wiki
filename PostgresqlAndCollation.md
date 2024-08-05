@@ -40,10 +40,10 @@ https://wiki.postgresql.org/wiki/Locale_data_changes
 
 Apparently in affects indexed string columns. 
 
-So.... There are two ways of upgrading Postgresql when upgrading OS:
+So.... There are two ways of handling when upgrading OS:
 
 * do dump/restore (may take a long time)
-* REINDEX the indexes after running `pg_upgrade`. This is faster than dump/restore. 
+* REINDEX the indexes after running OS upgrade. This is faster than dump/restore. 
 
 We used the following script to reindex indexes:
 
