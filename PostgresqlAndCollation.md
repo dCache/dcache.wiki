@@ -19,7 +19,7 @@ To minimize downtime the following plan was executed:
 * setup stream replication to new Alma9 host 
 * one day just promote replica on new Alma9 host to be the master
 
-This worked seemingly well, but on attempt to connect to replca db 
+This worked seemingly well, but on attempt to connect to replica db 
 the following warning was seen:
 
 ```
